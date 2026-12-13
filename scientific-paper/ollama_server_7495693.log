@@ -1,0 +1,623 @@
+2026/10/07 02:13:51 routes.go:1186: INFO server config env="map[CUDA_VISIBLE_DEVICES:0 GPU_DEVICE_ORDINAL:0 HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_DEBUG:false OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11435 OLLAMA_INTEL_GPU:false OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/home/ma/ma_ma/ma_mpandya/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NUM_PARALLEL:0 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://*] OLLAMA_SCHED_SPREAD:false ROCR_VISIBLE_DEVICES:0 http_proxy: https_proxy: no_proxy:]"
+time=2026-10-07T02:13:52.015+02:00 level=INFO source=images.go:432 msg="total blobs: 18"
+time=2026-10-07T02:13:52.029+02:00 level=INFO source=images.go:439 msg="total unused blobs removed: 0"
+time=2026-10-07T02:13:52.079+02:00 level=INFO source=routes.go:1237 msg="Listening on 127.0.0.1:11435 (version 0.5.11)"
+time=2026-10-07T02:13:52.092+02:00 level=INFO source=gpu.go:217 msg="looking for compatible GPUs"
+time=2026-10-07T02:13:52.428+02:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-02306004-1a40-8c40-e6bc-f96908180bc4 library=cuda variant=v12 compute=8.0 driver=13.4 name="NVIDIA A100 80GB PCIe" total="79.3 GiB" available="78.8 GiB"
+[GIN] 2026/10/07 - 02:13:52 | 200 |   65.744205ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/10/07 - 02:13:52 | 200 |     3.49656ms |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/10/07 - 02:13:52 | 200 |   10.966606ms |       127.0.0.1 | GET      "/api/ps"
+time=2026-10-07T02:18:15.276+02:00 level=INFO source=sched.go:714 msg="new model will fit in available VRAM in single GPU, loading" model=/home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 gpu=GPU-02306004-1a40-8c40-e6bc-f96908180bc4 parallel=4 available=84652457984 required="10.8 GiB"
+time=2026-10-07T02:18:15.451+02:00 level=INFO source=server.go:100 msg="system memory" total="503.5 GiB" free="479.1 GiB" free_swap="14.9 GiB"
+time=2026-10-07T02:18:15.461+02:00 level=INFO source=memory.go:356 msg="offload to cuda" layers.requested=-1 layers.model=49 layers.offload=49 layers.split="" memory.available="[78.8 GiB]" memory.gpu_overhead="0 B" memory.required.full="10.8 GiB" memory.required.partial="10.8 GiB" memory.required.kv="1.5 GiB" memory.required.allocations="[10.8 GiB]" memory.weights.total="8.9 GiB" memory.weights.repeating="8.3 GiB" memory.weights.nonrepeating="609.1 MiB" memory.graph.full="676.0 MiB" memory.graph.partial="916.1 MiB"
+time=2026-10-07T02:18:15.479+02:00 level=INFO source=server.go:380 msg="starting llama server" cmd="/pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/bin/ollama runner --model /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 --ctx-size 8192 --batch-size 512 --n-gpu-layers 49 --threads 64 --parallel 4 --port 34385"
+time=2026-10-07T02:18:15.491+02:00 level=INFO source=sched.go:449 msg="loaded runners" count=1
+time=2026-10-07T02:18:15.492+02:00 level=INFO source=server.go:557 msg="waiting for llama runner to start responding"
+time=2026-10-07T02:18:15.498+02:00 level=INFO source=server.go:591 msg="waiting for server to become available" status="llm server error"
+time=2026-10-07T02:18:15.523+02:00 level=INFO source=runner.go:936 msg="starting go runner"
+time=2026-10-07T02:18:15.523+02:00 level=INFO source=runner.go:937 msg=system info="CPU : LLAMAFILE = 1 | CPU : LLAMAFILE = 1 | cgo(gcc)" threads=64
+time=2026-10-07T02:18:15.523+02:00 level=INFO source=runner.go:995 msg="Server listening on 127.0.0.1:34385"
+time=2026-10-07T02:18:15.749+02:00 level=INFO source=server.go:591 msg="waiting for server to become available" status="llm server loading model"
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA A100 80GB PCIe, compute capability 8.0, VMM: yes
+load_backend: loaded CUDA backend from /pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/lib/ollama/cuda_v12/libggml-cuda.so
+load_backend: loaded CPU backend from /opt/bwhpc/common/cs/ollama/0.5.11/lib/ollama/libggml-cpu-icelake.so
+load_backend: loaded CPU backend from /pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/lib/ollama/libggml-cpu-icelake.so
+llama_load_model_from_file: using device CUDA0 (NVIDIA A100 80GB PCIe) - 80730 MiB free
+llama_model_loader: loaded meta data with 34 key-value pairs and 579 tensors from /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 14B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 14B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-1...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 14B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-14B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 48
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 13824
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_K:  289 tensors
+llama_model_loader: - type q6_K:   49 tensors
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 152064
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 32768
+llm_load_print_meta: n_embd           = 5120
+llm_load_print_meta: n_layer          = 48
+llm_load_print_meta: n_head           = 40
+llm_load_print_meta: n_head_kv        = 8
+llm_load_print_meta: n_rot            = 128
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 128
+llm_load_print_meta: n_embd_head_v    = 128
+llm_load_print_meta: n_gqa            = 5
+llm_load_print_meta: n_embd_k_gqa     = 1024
+llm_load_print_meta: n_embd_v_gqa     = 1024
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 13824
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 1000000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 32768
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 14B
+llm_load_print_meta: model ftype      = Q4_K - Medium
+llm_load_print_meta: model params     = 14.77 B
+llm_load_print_meta: model size       = 8.37 GiB (4.87 BPW) 
+llm_load_print_meta: general.name     = Qwen2.5 14B Instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 'ÄĬ'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: offloading 48 repeating layers to GPU
+llm_load_tensors: offloading output layer to GPU
+llm_load_tensors: offloaded 49/49 layers to GPU
+llm_load_tensors:        CUDA0 model buffer size =  8148.38 MiB
+llm_load_tensors:   CPU_Mapped model buffer size =   417.66 MiB
+llama_new_context_with_model: n_seq_max     = 4
+llama_new_context_with_model: n_ctx         = 8192
+llama_new_context_with_model: n_ctx_per_seq = 2048
+llama_new_context_with_model: n_batch       = 2048
+llama_new_context_with_model: n_ubatch      = 512
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 1000000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_kv_cache_init: kv_size = 8192, offload = 1, type_k = 'f16', type_v = 'f16', n_layer = 48, can_shift = 1
+llama_kv_cache_init:      CUDA0 KV buffer size =  1536.00 MiB
+llama_new_context_with_model: KV self size  = 1536.00 MiB, K (f16):  768.00 MiB, V (f16):  768.00 MiB
+llama_new_context_with_model:  CUDA_Host  output buffer size =     2.40 MiB
+llama_new_context_with_model:      CUDA0 compute buffer size =   696.00 MiB
+llama_new_context_with_model:  CUDA_Host compute buffer size =    26.01 MiB
+llama_new_context_with_model: graph nodes  = 1686
+llama_new_context_with_model: graph splits = 2
+time=2026-10-07T02:18:27.042+02:00 level=INFO source=server.go:596 msg="llama runner started in 11.55 seconds"
+llama_model_loader: loaded meta data with 34 key-value pairs and 579 tensors from /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 14B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 14B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-1...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 14B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-14B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 48
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 13824
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_K:  289 tensors
+llama_model_loader: - type q6_K:   49 tensors
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 152064
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 1
+llm_load_print_meta: model type       = ?B
+llm_load_print_meta: model ftype      = all F32
+llm_load_print_meta: model params     = 14.77 B
+llm_load_print_meta: model size       = 8.37 GiB (4.87 BPW) 
+llm_load_print_meta: general.name     = Qwen2.5 14B Instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 'ÄĬ'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llama_model_load: vocab only - skipping tensors
+[GIN] 2026/10/07 - 02:18:30 | 200 | 15.622753691s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:31 | 200 |  1.523471668s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:33 | 200 |  1.731204997s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:35 | 200 |  1.505908323s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:36 | 200 |  1.616458373s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:38 | 200 |  1.750445009s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:40 | 200 |  1.449681639s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:41 | 200 |  1.452153413s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:43 | 200 |  1.690267321s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:44 | 200 |  1.716636006s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:46 | 200 |  1.730933295s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:48 | 200 |  1.495791896s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:49 | 200 |  1.771044738s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:51 | 200 |  1.570094943s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:53 | 200 |  1.614208461s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:54 | 200 |  1.673292935s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:56 | 200 |  1.546278102s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:57 | 200 |  1.514992131s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:18:59 | 200 |  1.610347354s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:00 | 200 |  1.114051584s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:02 | 200 |  1.518633223s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:03 | 200 |   1.57434836s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:05 | 200 |  1.609703678s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:06 | 200 |  1.733945748s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:07 | 200 |  935.646672ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:09 | 200 |  1.184484274s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:10 | 200 |  1.829637925s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:12 | 200 |  1.194425555s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:13 | 200 |  1.560101943s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:15 | 200 |  1.524004664s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:16 | 200 |  1.367181023s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:17 | 200 |  1.297159702s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:19 | 200 |  1.495626873s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:20 | 200 |  1.437851636s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:22 | 200 |   1.62109662s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:23 | 200 |  1.515747398s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:25 | 200 |  1.584874514s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:27 | 200 |  1.441482424s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:28 | 200 |  1.441482727s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:29 | 200 |  1.438148322s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:31 | 200 |  1.482662324s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:33 | 200 |  2.227977547s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:35 | 200 |  1.561932704s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:36 | 200 |  1.417352377s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:38 | 200 |  1.648241571s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:39 | 200 |  1.617519427s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:41 | 200 |  1.621024739s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:43 | 200 |  1.749001331s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:44 | 200 |  1.699850735s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:46 | 200 |  1.282314818s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:47 | 200 |  1.616754607s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:49 | 200 |  1.520495149s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:51 | 200 |  1.778528104s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:52 | 200 |   1.49444276s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:54 | 200 |  1.358083201s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:55 | 200 |   1.43644804s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:57 | 200 |  1.630442701s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:19:58 | 200 |  1.497620383s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:00 | 200 |  1.799294347s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:01 | 200 |  1.547795939s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:03 | 200 |  1.532165729s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:05 | 200 |  1.790939621s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:06 | 200 |  1.372686561s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:08 | 200 |  1.480259281s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:10 | 200 |   1.93507834s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:11 | 200 |  1.702306448s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:13 | 200 |  1.823109274s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:15 | 200 |  1.479390529s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:16 | 200 |  1.864063036s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:18 | 200 |  1.360483133s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:19 | 200 |   1.53271003s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:21 | 200 |  1.474757282s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:22 | 200 |   1.44038492s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:23 | 200 |  1.199654546s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:25 | 200 |  1.442110618s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:27 | 200 |  1.707598464s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:28 | 200 |  1.381792606s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:29 | 200 |   985.36806ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:31 | 200 |  1.574236146s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:32 | 200 |  1.386429361s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:34 | 200 |   1.83223969s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:35 | 200 |  1.620875021s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:37 | 200 |  1.537957397s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:39 | 200 |  1.825871939s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:40 | 200 |  1.575316077s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:42 | 200 |  1.285648944s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:43 | 200 |  1.444861352s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:45 | 200 |  2.035196107s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:47 | 200 |  1.673323104s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:49 | 200 |  1.707569771s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:50 | 200 |  1.643438469s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:52 | 200 |  1.416196035s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:53 | 200 |  1.255623878s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:55 | 200 |   1.85309408s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:56 | 200 |  1.578380639s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:20:58 | 200 |  1.718854665s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:00 | 200 |  1.581384739s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:01 | 200 |  1.535248364s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:03 | 200 |  1.417120188s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:04 | 200 |   1.66459507s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:06 | 200 |  1.949856214s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:08 | 200 |  1.373065549s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:09 | 200 |  1.363979203s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:10 | 200 |  1.231556674s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:12 | 200 |  1.389830952s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:13 | 200 |  1.720221379s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:15 | 200 |   1.41943175s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:16 | 200 |  1.589829478s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:18 | 200 |  1.312616815s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:19 | 200 |  1.635379145s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:21 | 200 |  1.534839578s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:22 | 200 |  1.474267383s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:24 | 200 |  1.523158341s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:25 | 200 |  1.580313385s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:27 | 200 |  1.726225326s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:28 | 200 |   1.42518503s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:30 | 200 |  1.875402754s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:32 | 200 |  1.577099721s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:34 | 200 |  1.680947351s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:35 | 200 |  1.590092681s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:37 | 200 |  1.509584404s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:38 | 200 |  1.327131387s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:40 | 200 |  1.597402152s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:41 | 200 |  1.412252213s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:43 | 200 |  1.601966336s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:45 | 200 |  1.996305219s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:46 | 200 |   1.23755257s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:47 | 200 |   1.05976311s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:49 | 200 |   1.69439112s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:50 | 200 |  1.565903457s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:52 | 200 |   1.48149883s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:53 | 200 |  1.519921597s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:55 | 200 |   1.58480957s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:56 | 200 |  1.516028875s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:21:58 | 200 |  1.638620142s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:00 | 200 |  1.775882294s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:01 | 200 |  1.475332452s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:03 | 200 |  1.894582661s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:05 | 200 |  1.476602674s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:06 | 200 |  1.546553533s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:08 | 200 |  1.418931769s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:09 | 200 |  1.435239103s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:11 | 200 |  1.544207198s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:12 | 200 |   1.57580057s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:14 | 200 |  1.410149853s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:15 | 200 |  1.507805484s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:17 | 200 |  1.449285996s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:18 | 200 |  1.675997843s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:20 | 200 |  1.605372395s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:21 | 200 |  1.579770127s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:23 | 200 |  1.800697801s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:25 | 200 |  1.729362013s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:27 | 200 |  1.638290379s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:28 | 200 |   1.57975356s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:30 | 200 |  1.490435066s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:31 | 200 |  1.685235164s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:33 | 200 |  1.521411548s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:34 | 200 |  1.647280584s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:36 | 200 |  1.928281618s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:38 | 200 |  1.345956408s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:39 | 200 |  1.709924872s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:41 | 200 |  1.402595406s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:42 | 200 |  1.326814165s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:44 | 200 |  1.659642448s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:45 | 200 |   1.38410576s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:47 | 200 |  1.412480599s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:48 | 200 |   1.33225002s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:50 | 200 |  1.496029512s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:51 | 200 |  1.622606528s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:53 | 200 |  1.430428009s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:54 | 200 |  1.403858385s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:55 | 200 |  1.425857535s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:57 | 200 |  1.335484402s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:58 | 200 |  1.694650241s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:22:59 | 200 |   1.01468812s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:01 | 200 |  1.382520299s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:02 | 200 |   1.59816553s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:04 | 200 |  1.488979629s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:05 | 200 |  1.386376432s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:07 | 200 |  1.736246161s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:09 | 200 |  1.738337303s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:10 | 200 |  1.402576257s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:12 | 200 |  1.632440973s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:13 | 200 |  1.414381392s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:15 | 200 |  1.649757175s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:16 | 200 |  1.578091399s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:18 | 200 |  1.535367912s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:20 | 200 |  1.580969196s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:21 | 200 |  1.680069221s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:23 | 200 |  1.233750175s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:24 | 200 |  1.604965503s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:25 | 200 |  1.309204039s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:28 | 200 |  2.427057839s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:29 | 200 |  1.457445989s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:31 | 200 |  1.651561084s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:33 | 200 |  1.636122956s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:34 | 200 |  1.705041059s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:36 | 200 |  1.609822563s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:37 | 200 |  1.541135899s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:39 | 200 |  1.728535767s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:41 | 200 |  1.483688446s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:42 | 200 |  1.331653588s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:43 | 200 |  1.444519609s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:45 | 200 |  1.241595666s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:46 | 200 |  1.590132915s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:48 | 200 |  1.431312494s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:49 | 200 |  1.505721589s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:51 | 200 |  1.451687241s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:52 | 200 |   1.31451906s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:54 | 200 |  1.535104499s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:55 | 200 |  1.568478055s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:57 | 200 |   1.77263666s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:23:59 | 200 |  1.670516404s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:00 | 200 |   1.31883176s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:01 | 200 |  1.407548286s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:03 | 200 |  1.408264437s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:04 | 200 |  1.568890563s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:06 | 200 |  1.468333222s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:07 | 200 |  1.150457617s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:08 | 200 |   1.42309563s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:10 | 200 |  1.736565418s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:12 | 200 |   1.41910073s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:13 | 200 |  1.675712431s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:15 | 200 |  1.574173522s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:17 | 200 |  1.762591519s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:18 | 200 |  1.393500491s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:20 | 200 |  2.176395247s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:22 | 200 |  1.491878415s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:23 | 200 |  1.474671232s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:25 | 200 |  1.958216259s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:27 | 200 |  1.768180493s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:29 | 200 |  1.733296209s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:30 | 200 |  1.371660077s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:32 | 200 |  1.504448018s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:33 | 200 |  1.775865079s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:35 | 200 |  1.637175129s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:36 | 200 |    1.1634551s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:38 | 200 |  1.719540221s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:39 | 200 |  1.403737131s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:41 | 200 |  1.476942885s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:43 | 200 |  1.876830834s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:44 | 200 |  1.705168405s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:46 | 200 |  1.733194785s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:48 | 200 |  1.586506167s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:49 | 200 |  1.518410924s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:51 | 200 |  1.751950845s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:52 | 200 |  1.285614244s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:54 | 200 |  1.991239781s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:56 | 200 |  1.365516546s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:57 | 200 |    1.4517728s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:24:59 | 200 |  1.531876117s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:00 | 200 |  1.534784269s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:02 | 200 |  1.822163006s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:03 | 200 |  1.467688083s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:05 | 200 |  1.582404027s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:07 | 200 |  1.556997513s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:08 | 200 |  1.740379983s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:10 | 200 |   1.76899209s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:12 | 200 |  1.860227115s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:14 | 200 |  1.673288249s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:15 | 200 |  1.319404393s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:16 | 200 |  1.529032689s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:18 | 200 |  1.524904588s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:20 | 200 |   1.83721421s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:21 | 200 |  1.557469481s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:23 | 200 |   1.53532967s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:25 | 200 |  1.681564421s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:26 | 200 |  1.415909512s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:28 | 200 |  1.723021971s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:29 | 200 |  1.705002563s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:32 | 200 |  2.128055022s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:33 | 200 |  1.467130832s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:35 | 200 |  1.463132196s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:36 | 200 |  1.363427407s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:38 | 200 |  1.622697612s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:39 | 200 |  1.348543025s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:40 | 200 |  1.299852821s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:42 | 200 |  1.584317817s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:43 | 200 |  1.074579208s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:44 | 200 |  1.626757908s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:46 | 200 |  1.309602624s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:48 | 200 |   1.80533471s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:49 | 200 |  1.185471491s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:50 | 200 |  1.584720937s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:52 | 200 |  1.477457517s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:54 | 200 |  1.682502696s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:55 | 200 |  1.577745853s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:57 | 200 |  1.587598438s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:58 | 200 |  1.527174721s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:25:59 | 200 |  1.229606771s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:01 | 200 |  1.778400881s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:03 | 200 |  1.591864644s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:04 | 200 |   1.54810514s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:06 | 200 |  1.849648442s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:08 | 200 |   1.89600969s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:10 | 200 |  1.998698092s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:12 | 200 |  1.592602242s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:13 | 200 |  1.368802191s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:15 | 200 |  1.821663104s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:16 | 200 |  1.533271359s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:18 | 200 |  1.403653156s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:19 | 200 |  1.644965404s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:21 | 200 |  1.680453896s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:23 | 200 |   1.87140201s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:25 | 200 |  1.745438911s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:27 | 200 |  1.719066396s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:28 | 200 |  1.430259716s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:30 | 200 |  1.628796615s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:31 | 200 |  1.204020956s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:32 | 200 |  1.415956961s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:34 | 200 |  1.815612722s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:36 | 200 |  1.687997541s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:38 | 200 |  1.830651895s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:39 | 200 |  1.585143853s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:41 | 200 |  1.426384249s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:42 | 200 |  1.528597322s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:44 | 200 |  1.427517201s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:45 | 200 |  1.535621472s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:47 | 200 |  2.028728083s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:49 | 200 |  2.019077669s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:50 | 200 |  1.304805775s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:52 | 200 |  1.921661273s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:54 | 200 |  1.620446857s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:55 | 200 |  1.474867616s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:57 | 200 |  1.749896303s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:26:59 | 200 |  1.552691509s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:00 | 200 |  1.694114182s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:02 | 200 |  1.621757455s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:04 | 200 |   1.45827121s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:05 | 200 |  1.663104288s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:07 | 200 |  1.712578712s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:08 | 200 |  1.584968588s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:10 | 200 |  1.844672754s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:12 | 200 |  1.737684644s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:13 | 200 |  1.411977728s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:15 | 200 |  1.349319977s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:16 | 200 |  1.384679524s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:18 | 200 |  1.494023723s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:20 | 200 |  2.033904301s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:21 | 200 |  1.520176162s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:23 | 200 |  1.690556825s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:24 | 200 |  1.476161026s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:26 | 200 |  1.811043367s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:28 | 200 |  1.777410544s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:30 | 200 |   1.94177236s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:31 | 200 |  1.371249356s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:33 | 200 |  1.443623091s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:34 | 200 |  1.451054047s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:36 | 200 |  1.422485585s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:37 | 200 |  982.540424ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:38 | 200 |  1.821308189s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:40 | 200 |   1.49525737s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:42 | 200 |  1.701104208s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:43 | 200 |  1.696972095s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:45 | 200 |  1.584704521s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:46 | 200 |  1.516009564s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:48 | 200 |  1.490788352s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:50 | 200 |   1.63488445s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:51 | 200 |  1.581505436s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:53 | 200 |   1.54805224s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:54 | 200 |  1.356620047s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:56 | 200 |  1.681875981s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:57 | 200 |  1.470954466s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:27:58 | 200 |  1.191379195s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:00 | 200 |   1.50764835s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:01 | 200 |  1.499774284s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:03 | 200 |  1.617741965s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:04 | 200 |  1.390062231s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:06 | 200 |  1.513970683s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:08 | 200 |  1.523306167s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:09 | 200 |  1.716687943s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:10 | 200 |  1.174580531s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:12 | 200 |  1.461869428s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:14 | 200 |  1.809208567s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:15 | 200 |  1.447167257s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:17 | 200 |  1.483193657s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:19 | 200 |  1.954560026s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:20 | 200 |   1.53231518s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:22 | 200 |  1.612869332s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:23 | 200 |   1.74449522s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:25 | 200 |  1.807573647s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:27 | 200 |  1.423515626s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:28 | 200 |  1.698254037s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:30 | 200 |  1.628308775s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:31 | 200 |  1.390394181s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:33 | 200 |  1.339093769s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:34 | 200 |  1.460762176s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:36 | 200 |   1.64516823s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:37 | 200 |   1.30135024s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:39 | 200 |  1.453414132s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:40 | 200 |  1.558884358s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:42 | 200 |  2.067259203s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:44 | 200 |   1.39336036s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:45 | 200 |  1.749299932s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:47 | 200 |  1.540937232s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:48 | 200 |  1.219295763s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:50 | 200 |  1.368388205s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:51 | 200 |  1.157511206s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:52 | 200 |  1.412711732s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/10/07 - 02:28:54 | 200 |   1.50579021s |       127.0.0.1 | POST     "/api/generate"

@@ -1,0 +1,10 @@
+{
+  "pilot_n": 400,
+  "scrape_success_rate_pct": 90.0,
+  "llm_success_rate_pct": 100.0,
+  "mean_similarity_to_real_goi_summary": 0.809,
+  "median_similarity_to_real_goi_summary": 0.871,
+  "pct_below_0.3_similarity": 3.2,
+  "pct_above_0.6_similarity": 88.5,
+  "ollama_model": "qwen2.5:14b"
+}

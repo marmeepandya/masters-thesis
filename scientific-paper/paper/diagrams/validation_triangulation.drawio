@@ -1,0 +1,30 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Validation Triangulation">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="center" value="Silver Relevance Labels&#10;qwen2.5:14b judge, 907 candidates&#10;0:134 (14.8%) 1:353 (38.9%) 2:420 (46.3%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n1" value="1. Manual Pilot Review&#10;Human re-read 118 labels + reasons&#10;Caught a systematic error (billing/&#10;aggregator firms over-labeled),&#10;prompt fixed, fix confirmed on re-run" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n2" value="2. Cross-Judge Check&#10;llama3.1:8b vs. qwen2.5:14b&#10;on same 118 candidates&#10;kappa = 0.334, but 43/47 disagreements&#10;trace to llama under-applying the&#10;rubric, not qwen self-preference bias" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="550" y="40" width="230" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n3" value="3. Blind Human Self-Label&#10;Marmee labels n=144 blind to&#10;the silver label, independently&#10;kappa = 0.721 (3-class)&#10;kappa = 0.816 (binary)&#10;both above the thesis's own&#10;self-label precedent (0.603)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="400" width="230" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="n1" target="center"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="n2" target="center"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=block;" edge="1" parent="1" source="n3" target="center"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

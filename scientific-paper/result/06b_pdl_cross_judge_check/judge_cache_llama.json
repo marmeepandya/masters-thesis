@@ -1,0 +1,474 @@
+{
+  "1::autralis.com": {
+    "label": 2,
+    "reason": "Company specializes in automotive software solutions directly matching the query's intent."
+  },
+  "1::121sv.com": {
+    "label": 1,
+    "reason": "The company specializes in connecting software companies with sales talent, but is not itself a software company."
+  },
+  "1::loankeeper.ge": {
+    "label": 2,
+    "reason": "The company's core business is developing software solutions for microfinance markets."
+  },
+  "1::sidcomp.cz": {
+    "label": 2,
+    "reason": "The company's name and description clearly indicate it is a software development company."
+  },
+  "1::freightdatasoftware.com": {
+    "label": 2,
+    "reason": "FreightDATA Software Inc. directly provides software for the transportation and logistics industry."
+  },
+  "1::velaapx.com": {
+    "label": 2,
+    "reason": "Company is described as a software business providing mission-critical solutions to various sectors globally."
+  },
+  "1::insart.com": {
+    "label": 2,
+    "reason": "INSART specializes in developing and modernizing software solutions for B2B companies."
+  },
+  "1::gremse-it.com": {
+    "label": 2,
+    "reason": "The company's core business is directly described as providing imaging analysis software."
+  },
+  "1::codescientists.com": {
+    "label": 2,
+    "reason": "Company explicitly describes itself as a software consulting firm that builds commercial software applications."
+  },
+  "1::ucora.com": {
+    "label": 2,
+    "reason": "Ucora Corporation develops and provides specialized software solutions directly related to the query"
+  },
+  "1::bi-technologies.com.pl": {
+    "label": 2,
+    "reason": "The company develops software solutions specifically for financial institutions."
+  },
+  "1::tecnoaliance.com.br": {
+    "label": 2,
+    "reason": "The company specializes in software solutions for the equipment rental industry, exactly matching the search query."
+  },
+  "1::crozdesk.com": {
+    "label": 2,
+    "reason": "Crozdesk is a platform specifically designed for software search and comparison."
+  },
+  "1::ratotecki.com": {
+    "label": 2,
+    "reason": "Company is a computer software firm that provides digital twin simulation platform for industrial companies."
+  },
+  "1::progmatic.ee": {
+    "label": 2,
+    "reason": "Company directly specializes in software development"
+  },
+  "1::makorsolutions.com": {
+    "label": 2,
+    "reason": "Makor Solutions is a U.S.-based software firm that develops and specializes in software solutions."
+  },
+  "1::cgk.com.br": {
+    "label": 2,
+    "reason": "The company's name and summary directly match the query's intent."
+  },
+  "1::iengineer.net": {
+    "label": 2,
+    "reason": "Company provides software development and project management services as its core business."
+  },
+  "1::artworker.com": {
+    "label": 2,
+    "reason": "The company's summary explicitly states it is a software company that provides prepress automation services."
+  },
+  "1::wlcom.no": {
+    "label": 2,
+    "reason": "Company is directly involved in software development and offers industry-specific solutions"
+  },
+  "1::sunds-software.com": {
+    "label": 2,
+    "reason": "Company specializes in Microsoft Office solutions and templates."
+  },
+  "1::partnersoft.com": {
+    "label": 2,
+    "reason": "The company's name and summary explicitly state they are in the software industry."
+  },
+  "1::888sp.com": {
+    "label": 2,
+    "reason": "Directly matches query as a computer software company."
+  },
+  "1::ssg.ie": {
+    "label": 2,
+    "reason": "Company name and summary directly match the search query's intent"
+  },
+  "1::corporatecomputersource.com": {
+    "label": 0,
+    "reason": "The company's core business is providing Mac and PC support services in retail, not software development"
+  },
+  "1::stiorg.com": {
+    "label": 2,
+    "reason": "Company name and description directly match the query's intent"
+  },
+  "1::wishsoftware.co.uk": {
+    "label": 2,
+    "reason": "Wish Software Studio Ltd is a software development firm that matches the query's description directly."
+  },
+  "1::dydsoftware.com": {
+    "label": 2,
+    "reason": "The company name and description clearly indicate that it is a computer software company."
+  },
+  "1::edv-allach.de": {
+    "label": 2,
+    "reason": "Company is directly described as a software provider"
+  },
+  "1::ussoftwaresolutions.us": {
+    "label": 2,
+    "reason": "The company's name and summary directly match the search query, indicating it is a software company."
+  },
+  "1::accuvia.com": {
+    "label": 2,
+    "reason": "Company name and summary directly indicate it is a software company."
+  },
+  "1::bos.it": {
+    "label": 1,
+    "reason": "Company specializes in IT services for the automotive industry, which is related to software companies."
+  },
+  "1::afeedme.com": {
+    "label": 0,
+    "reason": "Company's core business is unrelated to software development"
+  },
+  "1::codavision.de": {
+    "label": 0,
+    "reason": "Company name appears to be incorrectly stated as 'facebook codavision', not directly related to software companies"
+  },
+  "1::avcsoftwareconsulting.com": {
+    "label": 2,
+    "reason": "Company name and summary explicitly state software consulting services"
+  },
+  "1::actualizesoftware.com": {
+    "label": 2,
+    "reason": "Company is directly involved in creating computer software solutions."
+  },
+  "1::c9soft.com": {
+    "label": 1,
+    "reason": "C9 Software & Solutions operates in the information technology and services sector"
+  },
+  "1::lnsel.com": {
+    "label": 2,
+    "reason": "Company name and summary both explicitly mention 'software development' and being an 'information technology and services provider'"
+  },
+  "1::zeugma.com.tr": {
+    "label": 2,
+    "reason": "Company's name and summary directly mention software development and creation of digital products."
+  },
+  "1::atacama.de": {
+    "label": 2,
+    "reason": "Company name and industry exactly match the query's description."
+  },
+  "2::fysiosz.nl": {
+    "label": 2,
+    "reason": "Company is explicitly described as a physiotherapy practice and collaborates with other healthcare providers."
+  },
+  "2::microhealthcare.com": {
+    "label": 2,
+    "reason": "The company's summary explicitly states they provide services to healthcare providers."
+  },
+  "2::billupsgroup.com": {
+    "label": 2,
+    "reason": "Company operates in the hospital and health care industry and provides insurance solutions for healthcare providers."
+  },
+  "2::arrivehealth.com": {
+    "label": 2,
+    "reason": "Company is directly described as a healthcare solutions provider."
+  },
+  "2::solutionsformedicalbilling.com": {
+    "label": 2,
+    "reason": "The company's name and summary directly mention providing services to healthcare providers."
+  },
+  "2::medsquared.com": {
+    "label": 2,
+    "reason": "The company explicitly states it is a healthcare social media marketing agency for various types of health care providers."
+  },
+  "2::maerchenunddemenz.de": {
+    "label": 2,
+    "reason": "Company explicitly states its focus on providing services to healthcare providers and is in the industry of healthcare"
+  },
+  "2::mediqx.de": {
+    "label": 1,
+    "reason": "Provides healthcare management services and specializes in diagnostic tools for statutory health insured individuals"
+  },
+  "2::suremedcompliance.com": {
+    "label": 2,
+    "reason": "The company explicitly describes itself as connecting healthcare providers, which directly matches the search query."
+  },
+  "2::outcarehealth.org": {
+    "label": 2,
+    "reason": "Company directly provides healthcare services and resources to LGBTQ+ individuals"
+  },
+  "2::gamasaude.com.br": {
+    "label": 2,
+    "reason": "Company is directly described as providing healthcare administration services to providers."
+  },
+  "2::hhproviders.org": {
+    "label": 2,
+    "reason": "Company directly provides healthcare services to patients."
+  },
+  "2::medosync.com": {
+    "label": 1,
+    "reason": "MedoSync offers billing solutions for healthcare claims, making them partially relevant to the search query"
+  },
+  "2::uniteus.com": {
+    "label": 2,
+    "reason": "The company's core business is providing a platform for healthcare coordination and care"
+  },
+  "2::carepointfinancial.com": {
+    "label": 2,
+    "reason": "The company directly describes itself as serving healthcare providers in its summary."
+  },
+  "2::verdahealthcare.com": {
+    "label": 2,
+    "reason": "Verda Healthcare explicitly describes itself as a healthcare provider"
+  },
+  "2::wclimousine.com": {
+    "label": 1,
+    "reason": "The company offers discounts for healthcare providers as part of their services"
+  },
+  "2::quickbillingsolutions.com": {
+    "label": 2,
+    "reason": "Company specializes in medical billing and revenue cycle management for healthcare providers."
+  },
+  "2::tecnodont.com.br": {
+    "label": 1,
+    "reason": "The company is in the medical devices industry and likely serves healthcare providers, but it's not explicitly stated as a direct match."
+  },
+  "2::prh.org": {
+    "label": 2,
+    "reason": "The company's name and summary explicitly state that it is composed of healthcare providers advocating for reproductive health care access."
+  },
+  "2::healthinsuranceandmedicare.com": {
+    "label": 2,
+    "reason": "The company's name and summary explicitly state they provide health insurance plans, including Medicare coverage."
+  },
+  "2::pnhealthcare.com": {
+    "label": 2,
+    "reason": "P&N Healthcare Services explicitly states they are a healthcare provider offering domiciliary and home care services."
+  },
+  "2::healthservicesofamerica.com": {
+    "label": 2,
+    "reason": "Company directly provides healthcare services and consulting expertise."
+  },
+  "2::metcalfechamber.com": {
+    "label": 0,
+    "reason": "Summary is placeholder text unrelated to any health service"
+  },
+  "2::phsdc.net": {
+    "label": 2,
+    "reason": "Premier Health Services is directly described as a healthcare provider in its summary"
+  },
+  "2::thehealthdoctors.co.uk": {
+    "label": 2,
+    "reason": "The company's name and summary explicitly describe it as a healthcare practice offering medical services."
+  },
+  "2::healthcarerevenuegroup.com": {
+    "label": 2,
+    "reason": "Company's core business is providing healthcare services to various specialties, matching the query exactly."
+  },
+  "2::healthechoices.com": {
+    "label": 2,
+    "reason": "The company is explicitly described as a health insurance provider"
+  },
+  "2::healthcareplannersinc.com": {
+    "label": 2,
+    "reason": "The company's summary explicitly states that it is an insurance provider offering healthcare plans."
+  },
+  "2::nathealthcare.com": {
+    "label": 2,
+    "reason": "The company's summary explicitly states that it is a healthcare provider specializing in post-acute rehabilitation and long-term care services."
+  },
+  "2::caringforhealthcare.com": {
+    "label": 0,
+    "reason": "Company's industry is information technology and services, not healthcare"
+  },
+  "2::alocs.com": {
+    "label": 1,
+    "reason": "Company appears to offer healthcare services but summary suggests limited clarity and placeholder content"
+  },
+  "2::healthcare.gg": {
+    "label": 2,
+    "reason": "Company is a medical practice directly providing healthcare services."
+  },
+  "2::claimsmedinc.com": {
+    "label": 2,
+    "reason": "Company offers medical billing solutions directly to providers"
+  },
+  "2::newh-obgyn.com": {
+    "label": 2,
+    "reason": "The company's summary explicitly describes it as a medical practice specializing in obstetrics and gynecology services."
+  },
+  "2::ihpkc.com": {
+    "label": 2,
+    "reason": "The company's name and description explicitly state they provide healthcare services."
+  },
+  "2::allstatesstaffinggroup.com": {
+    "label": 2,
+    "reason": "Company specializes in placing healthcare professionals within hospital and health care settings."
+  },
+  "2::hces.com": {
+    "label": 2,
+    "reason": "Company specializes in healthcare IT services and is directly described as providing medical billing, customer support, help desk operations, and software development for healthcare clients."
+  },
+  "2::standardhealthcareplus.com": {
+    "label": 2,
+    "reason": "Company explicitly describes itself as a healthcare provider offering various medical services."
+  },
+  "4::enability.de": {
+    "label": 1,
+    "reason": "The company offers consulting services related to renewable energy, but it does not appear to be primarily involved in the production or development of renewable energy itself."
+  },
+  "4::landvolk-wind.de": {
+    "label": 2,
+    "reason": "The company's summary explicitly mentions renewable energy and wind energy projects as its core focus."
+  },
+  "4::neue-energie-taunus.de": {
+    "label": 2,
+    "reason": "Company directly mentions renewable energy projects as part of its core business."
+  },
+  "4::nebc.de": {
+    "label": 2,
+    "reason": "Directly engages in renewable energy projects as an energy cooperative."
+  },
+  "4::rauschning-sanitaertechnik.de": {
+    "label": 2,
+    "reason": "Company specializes in renewable energy solutions as part of its core business."
+  },
+  "4::w-i-n-d-energien.de": {
+    "label": 2,
+    "reason": "The company's name and summary directly mention renewable energy and specify their focus on wind and solar power."
+  },
+  "4::buhl-gmbh.de": {
+    "label": 1,
+    "reason": "Company specializes in renewable energy utilization as part of their heating and plumbing services"
+  },
+  "4::on-site-service.de": {
+    "label": 2,
+    "reason": "The company's summary explicitly states it specializes in renewable energy solutions and wind power maintenance."
+  },
+  "4::heilmann-mainz.de": {
+    "label": 1,
+    "reason": "The company specializes in renewable energy solutions, but its core business is installation and maintenance services"
+  },
+  "4::dstiftung.de": {
+    "label": 2,
+    "reason": "The company's name and description explicitly indicate its focus on renewable energy in Germany."
+  },
+  "4::friesen-elektra.de": {
+    "label": 2,
+    "reason": "Company specializes in renewable energy solutions, including wind power, solar energy, and hydrogen technology."
+  },
+  "4::doliwa-gmbh.de": {
+    "label": 1,
+    "reason": "Doliwa GmbH offers renewable energy solutions, but its primary focus is on plumbing and electrical installations."
+  },
+  "4::solarpromotion.com": {
+    "label": 2,
+    "reason": "Company's core business is organizing renewable energy-related exhibitions and conferences."
+  },
+  "4::wme-eg.de": {
+    "label": 2,
+    "reason": "The company's summary directly mentions 'renewable energy' and is described as an 'energy cooperative', which exactly matches the search query."
+  },
+  "4::hi-ern.de": {
+    "label": 2,
+    "reason": "Company is a research institution focused directly on renewable energy technologies."
+  },
+  "4::unterholzner-service.de": {
+    "label": 2,
+    "reason": "Company specializes in renewable energy services and is based in Germany."
+  },
+  "4::parabel-energiesysteme.de": {
+    "label": 2,
+    "reason": "The company's name and description directly match the search query, indicating it is a renewable energy company in Germany."
+  },
+  "4::ne-solartechnik.de": {
+    "label": 2,
+    "reason": "Company's core business is specifically solar energy solutions, aligning directly with the search query."
+  },
+  "4::alfre-bioteeg.de": {
+    "label": 2,
+    "reason": "Company provides consulting and sales services for various renewable energy systems"
+  },
+  "4::multitalent.ag": {
+    "label": 1,
+    "reason": "Company offers investment management and support for renewable energy investments"
+  },
+  "4::gemeindewerke-hermaringen.de": {
+    "label": 2,
+    "reason": "The company's summary explicitly mentions being an energy provider and supplying renewable energy sources."
+  },
+  "4::swm.de": {
+    "label": 2,
+    "reason": "Company's primary business is focused on renewable energy solutions as part of its utility services"
+  },
+  "4::swd-ag.de": {
+    "label": 2,
+    "reason": "Stadtwerke D\u00fcsseldorf is directly involved in renewable energy distribution as an utility provider in Germany."
+  },
+  "4::ecolutions.de": {
+    "label": 2,
+    "reason": "Ecolutions directly develops and finances renewable energy projects worldwide from Germany"
+  },
+  "4::energy-advice-bavaria.de": {
+    "label": 0,
+    "reason": "Company is in the construction industry and provides energy advice services, but does not focus on renewable energy production or development"
+  },
+  "4::ev-michelfeld.de": {
+    "label": 2,
+    "reason": "Company is explicitly stated to be a renewable energy provider in Germany"
+  },
+  "4::evd-solar.de": {
+    "label": 2,
+    "reason": "EVD Solar GmbH specializes in renewable energy solutions and has a strong focus on photovoltaics and heat pumps."
+  },
+  "4::solarwatt.nl": {
+    "label": 1,
+    "reason": "Company is in the renewables & environment industry and offers solar energy solutions, but it's not located in Germany."
+  },
+  "4::dutchsolarenergy.nl": {
+    "label": 1,
+    "reason": "Company offers renewable energy solutions, but is based in the Netherlands, not Germany"
+  },
+  "4::energieundklimaschutzbw.de": {
+    "label": 1,
+    "reason": "Company is involved in renewable energy discussions and dialogue, although its primary industry is building materials."
+  },
+  "4::stb-uwereich.de": {
+    "label": 0,
+    "reason": "Company is a law practice offering tax advisory services unrelated to renewable energy."
+  },
+  "4::dank-e.de": {
+    "label": 2,
+    "reason": "DANKe Genossenschaft is directly involved in providing renewable energy solutions."
+  },
+  "4::bigsolar.de": {
+    "label": 2,
+    "reason": "Company specializes in solar installations and renewable energy services, directly matching the query's intent"
+  },
+  "4::elektro-pernsteiner.at": {
+    "label": 1,
+    "reason": "The company provides services related to photovoltaic systems and electrical installations in Austria, which is partially relevant to renewable energy companies in Germany."
+  },
+  "4::ruralelec.org": {
+    "label": 0,
+    "reason": "The company's focus is on rural electrification in Belgium, not renewable energy companies specifically in Germany."
+  },
+  "4::sander-hansen.de": {
+    "label": 1,
+    "reason": "Company offers tax advisory and consulting services to renewable energy sector, but industry is not its primary focus."
+  },
+  "4::rte.com.pl": {
+    "label": 0,
+    "reason": "Company is an IT firm in Poland, unrelated to renewable energy"
+  },
+  "4::transmark-renewables.com": {
+    "label": 1,
+    "reason": "Company specializes in geothermal energy projects globally, but is not located in Germany"
+  },
+  "4::solar4winners.ch": {
+    "label": 0,
+    "reason": "Company is in Switzerland, not Germany, and does not match the query's industry description"
+  }
+}

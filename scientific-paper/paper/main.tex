@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+\usepackage{hyperref}
+\usepackage[usenames,dvipsnames]{xcolor}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
+
+\title{An Open Benchmark for Semantic Company Retrieval:\\
+Porting a Proprietary Evaluation Pipeline to Public Data}
+\author{Marmee Pandya}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Company search systems that match free-text queries to organisation profiles are widely used by sales teams, investors, and market analysts, but research progress on this task is constrained by a structural problem: the company databases large enough to be realistic, and the free-text descriptions that semantic retrieval methods depend on, are almost always proprietary. A prior thesis-length study built and evaluated such a system on a proprietary 20-million-company industry index, and in the process found that the natural fallback evaluation protocol, treating a production system's own retrieved results as ground truth, is circular by construction and measurably misleading. This paper asks whether the same methodology can be reproduced on data anyone can obtain. We identify People Data Labs' Free Company Dataset, a public, comparably-scaled company dataset, and show that 40.4\% of a random sample from the proprietary index already exists in it by domain, evidence the two describe substantially the same real-world population. The public dataset has no free-text description field, the one field the retrieval approach depends on most, so we generate one with a locally hosted language model and validate every one of 121,300 generated descriptions against the proprietary index's own real description for the same company, finding a mean cosine similarity of 0.816 and 88.7\% above a 0.6 good-match threshold. We then build a complete, reproducible evaluation pipeline on top of this resource: a 24-query benchmark, pooled BM25 and dense retrieval candidates, LLM-judged silver relevance labels, and two independent validations of those labels, a cross-judge check against a different model family and a blind human labelling exercise reaching a Cohen's kappa of 0.721 (3-class) and 0.816 (binary), both exceeding the original thesis's own comparable benchmark. On this open resource, lexical and dense retrieval show complementary strengths, dense retrieval ranks more precisely near the top of the list while lexical retrieval retrieves more relevant companies at depth, a pattern explained by where the two methods' false positives concentrate. We release the full benchmark, generation and judging code, and documented limitations, so that company-retrieval research no longer requires access to proprietary data to be reproducible.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A company that is a strong match for a search query can remain invisible to a keyword-based retrieval system simply because its own description uses different words than the query does. This vocabulary mismatch problem is well understood in the information retrieval literature \citep{karpukhin2020dense}, and dense, embedding-based retrieval methods are a well established remedy for it. What is less understood is how these methods behave on company-level retrieval specifically, a setting with genuinely different data characteristics from the passage-retrieval benchmarks the literature is built around \citep{gerling2023company, peeters2025entity}, and whose research is constrained by a problem that is partly about data availability and partly about evaluation validity.
+
+The data availability problem is straightforward to state. Company intelligence platforms maintain databases of tens of millions of organisation profiles, but these databases are commercial assets, and the free-text descriptions that make semantic retrieval possible are generated and curated as part of that commercial product. A thesis-length study conducted in collaboration with one such platform, ISTARI.AI, evaluated dense retrieval, hybrid fusion, and a learned ranker on ISTARI's proprietary Global Organisation Index, and found that embedding-based retrieval substantially improves candidate coverage over the platform's existing keyword-based production system. None of the underlying data, nor the evaluation built on it, can be published or independently verified, since the company profiles, the query set, and the production search results used as a comparison baseline are all proprietary.
+
+The evaluation validity problem is more subtle and, we argue, more important. In the absence of human relevance judgements, a natural fallback is to treat a production system's own retrieved results as a proxy for relevance \citep{voorhees2002philosophy}. This proxy is circular by construction: a system cannot be shown to outperform the reference that defines its own evaluation labels. The same thesis found this circularity to be not merely theoretical but measurable. Building an independent, LLM-judged silver standard and testing production against it, rather than against itself, revealed that production's own ranking missed 27.3\% of companies an independent judging process identified as relevant, and reversed one of the thesis's own feature-importance conclusions. Using a production system's own output as ground truth, in other words, can substantially constrain, and in places mislead, the conclusions a retrieval evaluation is able to draw.
+
+This paper asks a single question that follows directly from both problems: can the same methodology, lexical and dense retrieval compared under an independently constructed, non-circular relevance standard, be reproduced entirely on data that does not require access to any proprietary system. We answer it affirmatively, with the specific contribution that we identify, validate, and construct a complete evaluation pipeline on a public substitute dataset, rather than simply asserting that one should exist. Three things distinguish this effort from either publishing the proprietary results as-is or claiming an open dataset is interchangeable with a proprietary one without checking. First, we measure rather than assume the public dataset's suitability, establishing both where it overlaps well with the proprietary index and where it does not. Second, the public dataset is missing the one field the retrieval methodology depends on most, a free-text company description, and we close this gap with a generation procedure validated at full scale against the proprietary index's own real descriptions, not a small illustrative sample. Third, we port the thesis's production-independent evaluation design, built specifically to avoid the circularity problem described above, to this new resource with two deliberate simplifications given the available budget, a single local LLM judge in place of a two-judge paid API ensemble, and we validate that simplification directly, with both a cross-judge check against a different model family and a blind human labelling exercise, rather than treating single-judge evaluation as adequate by default.
+
+The remainder of this paper is organised as follows. Section~\ref{sec:related} situates this work against the retrieval and evaluation literature it builds on. Section~\ref{sec:dataset} describes the public dataset, measures its overlap with the proprietary index, and details the generation procedure that closes its missing-field gap. Section~\ref{sec:benchmark} describes the query set, candidate pooling, and the LLM-judging protocol, including a methodological error caught during manual review and its correction, and the two independent validations of the resulting silver labels. Section~\ref{sec:results} reports baseline retrieval results on this new benchmark. Section~\ref{sec:discussion} discusses limitations and what would need to change for this benchmark to support stronger claims, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work}
+\label{sec:related}
+
+Dense retrieval methods based on learned bi-encoders \citep{karpukhin2020dense} and lightweight sentence embedding models \citep{reimers2019sentence} are established alternatives to lexical matching \citep{robertson2009probabilistic} for closing the vocabulary gap between a query and a document's actual wording. The bulk of this literature is validated against passage-retrieval benchmarks with pre-existing human relevance judgements \citep{thakur2021beir}. Company-level retrieval differs from this setting in two respects relevant to this paper: company profiles combine heterogeneous structured fields with free text rather than being pure passages \citep{gerling2023company, peeters2025entity}, and large, realistic company databases are overwhelmingly proprietary, so no equivalent of a standard labelled benchmark exists for this task at all.
+
+When human relevance judgements are unavailable, pooling candidates from multiple retrieval systems and judging only the pooled union, rather than the full corpus, is the standard way to construct an evaluable test collection at manageable annotation cost \citep{buckley2004retrieval, zobel1998reliable}. This paper's benchmark follows that design, pooling BM25 and dense retrieval results per query, with one substitution: judgements are produced by a large language model rather than human annotators, following a growing body of work establishing LLMs as a workable, if imperfect, substitute for human relevance judgement at a fraction of the cost \citep{thomas2024llmjudge}. Agreement between the resulting silver labels and independent references, whether a second model or a human annotator, is measured with Cohen's kappa \citep{cohen1960coefficient}, interpreted against the standard qualitative scale \citep{landis1977measurement}, the same measure used throughout the thesis this paper builds on to validate its own silver standard against human review.
+
+\section{Dataset Construction}
+\label{sec:dataset}
+
+\subsection{Identifying a public substitute}
+\label{subsec:comparison}
+
+The thesis's retrieval pipeline operates on ISTARI.AI's Global Organisation Index (GOI), a proprietary database of approximately 20 million organisation profiles. Any public substitute needs to describe substantially the same population of real-world companies at a comparable scale, and needs a field equivalent to GOI's free-text \texttt{summary} field, the one the thesis's entire retrieval approach embeds. We identified People Data Labs' Free Company Dataset (PDL) as a candidate: a public, freely downloadable dataset of 35,828,989 raw records, 23,079,155 unique domains after normalisation, comparable in scale to GOI.
+
+To test whether PDL and GOI describe the same population rather than two unrelated samples, we compared a random, query-independent sample of 300,000 GOI companies against the full PDL file, matching by normalised domain. 121,300 of the 300,000 sampled companies (40.4\%) were found in PDL. We treat this as the strongest available evidence that the two datasets substantially overlap in the real-world companies they describe, since a domain match is an exact identity match, not a soft similarity score that could be inflated by coincidence.
+
+This overlap is not uniform. Checking overlap rate by country, industry, and company size reveals where the two datasets diverge. Geography is the weakest dimension: overlap rate ranges from 66\% for Brazil down to 6.4\% for Russia, and Germany, GOI's second-largest country by volume, sits at only 29.8\% overlap, well below the 40.4\% average. Industry overlap holds up considerably better, ranging 27--55\% across NACE sections, roughly a twofold spread rather than the geographic dimension's tenfold spread. Company size shows a real, intuitive gap: micro companies (0--9 employees), GOI's single largest size bucket at 43\% of the sample, sit at only 29.9\% overlap, measurably below larger size brackets' 47--53\%. We treat these as properties of the resulting benchmark to disclose and, where possible, to test directly (Section~\ref{subsec:queryset}), rather than limitations to hide by construction.
+
+Beyond firmographic identity, PDL's schema (\texttt{id, website, name, founded, size, locality, region, country, industry, linkedin\_url}) has no free-text description field at all. Closing this gap, rather than treating it as disqualifying, is the subject of the remainder of this section.
+
+\subsection{Generating description fields}
+\label{subsec:generation}
+
+For each of the 121,300 GOI--PDL overlap companies, we scraped the company's homepage (title, meta description, a short visible-text excerpt) and prompted a locally hosted language model (\texttt{qwen2.5:14b}, served via Ollama) to synthesise a 2--4 sentence description and 8--10 keywords from the scraped text together with PDL's own structured fields (name, industry, size, country). Because every company in this overlap set already has a real GOI summary, we were able to withhold that real summary from the generation prompt and use it afterward purely for validation, scoring the generated description against the real one with MiniLM cosine similarity, the same embedding model used throughout the thesis.
+
+A 400-company pilot, sampled from the overlap set, validated the approach before committing to the full scale: scraping succeeded for 90.0\% of companies, generation succeeded for 100\%, and the generated descriptions reached a mean similarity of 0.809 against their real GOI counterparts, with 88.5\% scoring above a 0.6 good-match threshold the thesis treats as a reasonable cutoff elsewhere. Qualitative inspection confirmed the model behaved sensibly on low-information inputs, explicitly stating a lack of information rather than inventing plausible-sounding content when a scrape returned little usable text.
+
+Scaling from 400 to the full 121,300 companies required three engineering changes beyond simply running longer: parallelising LLM calls (the pilot's job statistics showed 1.2\% CPU efficiency, almost all wall time idle waiting on network or GPU, confirming headroom), resumable checkpointing of both the scraping and generation stages so an interrupted multi-hour job could restart without redoing completed work, and automatic job resubmission on a cluster signal indicating imminent termination. The full run completed in 18 hours 49 minutes without requiring resubmission.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/validation_similarity_distribution.png}
+\caption{Distribution of cosine similarity between LLM-generated PDL summaries and the companies' real GOI summaries, across all 121,300 overlap companies. The pilot's 400-company estimate (mean 0.809) held up closely at 300$\times$ the scale (mean 0.816), evidence the generation approach is reliable across the full, geographically and size-uneven overlap set rather than only on an easy subsample.}
+\label{fig:validation}
+\end{figure}
+
+Figure~\ref{fig:validation} shows the full-scale result: scraping succeeded for 90.7\% of companies, generation for 100\%, mean similarity 0.816, median 0.885, with 88.7\% above the 0.6 threshold and only 3.7\% below a 0.3 likely-poor-match threshold. That the full-scale number (0.816) is close to, and in fact slightly exceeds, the pilot's 400-company estimate (0.809) is itself a finding worth stating plainly: the generation approach is not merely plausible on a convenient small sample, it generalises across the dataset's own documented coverage unevenness.
+
+\subsection{A data-provenance guardrail}
+\label{subsec:guardrail}
+
+Every downstream retrieval and evaluation step in this paper is built exclusively from PDL's own structured fields and the LLM-generated description, never from the real GOI summary retained in our intermediate data for validation purposes only. This is a deliberate methodological commitment: using the real proprietary summary anywhere in retrieval or evaluation would quietly convert an open-dataset benchmark into one built on proprietary data under another name, defeating the paper's central purpose.
+
+\section{Benchmark Construction}
+\label{sec:benchmark}
+
+\subsection{Query set}
+\label{subsec:queryset}
+
+We reuse 24 of the 101 query strings (for example, \emph{software companies}) used to evaluate the thesis's own proprietary system, reusing only the query text, never the production search results originally attached to those queries in the thesis's data, which remain ISTARI's proprietary output and cannot be released. Selection favours industry diversity, since Section~\ref{subsec:comparison} found industry overlap holds up more evenly (27--55\%) than geographic overlap, while deliberately retaining two geography-specific queries, \emph{renewable energy companies in Germany} and \emph{tech companies in Munich}, despite Germany's below-average domain overlap. We include these two queries on purpose, as a direct empirical test of how retrieval behaves in a documented weak-coverage region, rather than silently excluding the case that would make the benchmark look most favourable.
+
+\subsection{Candidate pooling}
+\label{subsec:pooling}
+
+For each query, we retrieve the top-20 candidates under BM25 \citep{robertson2009probabilistic} and under MiniLM dense retrieval \citep{reimers2019sentence} over the full 121,300-company corpus (restricted to companies with a non-empty generated description), and pool the union, following standard test-collection construction practice \citep{buckley2004retrieval, zobel1998reliable}. This produced 907 pooled candidates across the 24 queries, with each candidate's pool membership (BM25, MiniLM, or both) retained for later analysis.
+
+\subsection{LLM judging and a methodological correction}
+\label{subsec:judging}
+
+We judge each pooled candidate's relevance to its query on a 0 (not relevant), 1 (partially relevant), 2 (highly relevant) scale, using the same locally hosted \texttt{qwen2.5:14b} model as Section~\ref{subsec:generation}, prompted with the candidate's query, structured fields, generated description, and keywords. This follows the LLM-as-judge approach increasingly used as a substitute for human relevance judgement \citep{thomas2024llmjudge}, and specifically ports the thesis's own production-independent judging design, built to avoid exactly the circularity problem described in Section~\ref{sec:intro}, to this new corpus. Because budget constraints ruled out the thesis's two-judge paid API ensemble, every judged candidate here becomes a silver label directly from a single judge, with the resulting reliability question addressed by two independent checks described below rather than left unexamined.
+
+Before scaling to the full 907 candidates, we piloted the judge on a 118-candidate, 3-query subset and manually read every resulting label against its stated reason. This review caught a systematic error: companies whose core business is serving, billing, insuring, or aggregating the query's target industry, a medical billing vendor, an insurance broker, a software comparison site, a venture-capital firm that owns software companies, were being scored as though they were themselves in that industry. The original prompt's own illustrative example had, in fact, filed this exact pattern under the \emph{not relevant} label rather than \emph{partially relevant}, an internal inconsistency in the rubric itself rather than a judging error per se. We revised the prompt to state the distinction explicitly: a company whose core business serves or manages the target industry is partially relevant, while a company whose connection to the industry is merely an incidental, passing mention is not relevant at all. Re-running the same pilot from a cleared cache confirmed the fix: every one of the seven flagged mislabelled companies moved to the correct label, and no other label shifted unexpectedly.
+
+\subsection{Validating the single-judge design}
+\label{subsec:validation}
+
+A single model generating the corpus's description fields (Section~\ref{subsec:generation}) and also judging those descriptions' relevance (Section~\ref{subsec:judging}) raises a legitimate concern distinct from, but related to, the production-circularity problem this paper's methodology is otherwise built to avoid: self-preference bias, where a model is unusually convinced by text written in its own style, independent of whether that text is actually correct. We treat this as an empirical question rather than a caveat to assert away, and check it two independent ways.
+
+First, we judge the same 118-candidate pilot with \texttt{llama3.1:8b}, a different model family from a different organisation, and compute cross-judge Cohen's kappa against \texttt{qwen2.5:14b}'s labels on the same candidates. The raw agreement is low (kappa 0.334 three-class, 0.345 binary), well below the thesis's own 96.5\% two-judge pilot agreement, a result that would be alarming taken at face value. Reading the actual disagreements changes the interpretation substantially: 43 of 47 disagreements are the same shape, the smaller 8-billion-parameter \texttt{llama3.1:8b} rates as highly relevant exactly the companies the corrected rubric (Section~\ref{subsec:judging}) establishes should be only partially relevant, the billing, aggregator, and venture-capital cases. This is evidence that the smaller model applies the corrected rubric's core-business distinction less consistently, not evidence that the judging model used for the benchmark is inflating its own labels. The remaining disagreements are defensible boundary calls in both directions.
+
+Second, we export a stratified, 144-candidate sample (roughly evenly distributed across queries) with the silver label hidden, and the paper's author labels it blind, using the same rubric, before comparing. This reached a Cohen's kappa of 0.721 (3-class, ``substantial agreement'' on the standard qualitative scale) and 0.816 (binary relevant-versus-not, ``almost perfect agreement'') \citep{cohen1960coefficient, landis1977measurement}, both above the thesis's own comparable self-label benchmark of 0.603. Figure~\ref{fig:validation-tri} summarises all three validation checks together.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/validation_triangulation.png}
+\caption{Three independent checks on the single-judge silver standard: manual pilot review (which caught and led to fixing a systematic rubric error), a cross-judge check against a different model family (whose apparent disagreement is explained by the smaller model's weaker rubric adherence, not judge bias), and a blind human labelling exercise (reaching agreement above the thesis's own precedent).}
+\label{fig:validation-tri}
+\end{figure}
+
+Figure~\ref{fig:pipeline} summarises the complete pipeline described across Sections~\ref{sec:dataset} and~\ref{sec:benchmark}, from the raw public dataset through to a validated silver standard ready for evaluation.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/pipeline_overview.png}
+\caption{The complete pipeline from public dataset to validated benchmark. The top row (Phases 1--3) constructs the open-dataset resource; the bottom row (Phase 4) constructs the retrieval benchmark on top of it; the dashed boxes are the two independent validation checks described in Section~\ref{subsec:validation}.}
+\label{fig:pipeline}
+\end{figure}
+
+The resulting full-scale silver standard, judging all 907 pooled candidates under the corrected, twice-validated rubric, distributes as 134 not-relevant (14.8\%), 353 partially relevant (38.9\%), and 420 highly relevant (46.3\%).
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[!htb]
+\centering
+\caption{BM25 versus MiniLM dense retrieval against the validated silver standard, averaged across queries with at least one highly-relevant candidate in their pooled set (23 of 24 queries; see discussion of the excluded query below).}
+\label{tab:results}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Precision@k} & \multicolumn{2}{c}{Recall@k} & \multicolumn{2}{c}{NDCG@k} \\
+Method & k=5 & k=20 & k=5 & k=20 & k=5 & k=20 \\
+\midrule
+BM25 & 0.483 & 0.498 & 0.180 & 0.613 & 0.522 & 0.592 \\
+MiniLM (dense) & 0.517 & 0.454 & 0.138 & 0.517 & 0.551 & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} and Figure~\ref{fig:results} report precision, recall, and NDCG at cut-offs 5, 10, and 20 for both retrieval methods against the full silver standard. The two methods show a consistent, complementary pattern rather than one uniformly dominating the other. MiniLM dense retrieval ranks more precisely near the top of the list, reaching higher NDCG at k=5 (0.551 versus BM25's 0.522) and higher precision at k=5 and k=10. BM25 pulls ahead at greater depth, reaching higher recall (0.613 versus 0.517), precision (0.498 versus 0.454), and NDCG (0.592 versus 0.550) at k=20.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/results_bm25_vs_minilm.png}
+\caption{Precision, recall, and NDCG at k=5, 10, 20 for BM25 and MiniLM dense retrieval against the full 907-candidate silver standard.}
+\label{fig:results}
+\end{figure}
+
+This pattern is not an unexplained artefact; it is directly traceable to where each method's false positives concentrate. During the pilot-stage manual review (Section~\ref{subsec:judging}), every single not-relevant label in the 118-candidate pilot traced back to a candidate that MiniLM's dense retrieval had surfaced and BM25 had not; BM25 contributed zero irrelevant candidates to that pilot pool. Dense retrieval surfaces more semantically-adjacent but ultimately wrong-industry companies the deeper the ranked list goes, which depresses its own precision and recall at larger k even as it ranks its correct hits more precisely near the top.
+
+One query, \emph{tech companies in Munich}, one of the two deliberate weak-coverage test queries from Section~\ref{subsec:queryset}, returned zero highly-relevant candidates across its entire pooled set under either retrieval method. We report this as a direct, concrete instance of the geographic coverage gap measured in Section~\ref{subsec:comparison} rather than an evaluation artefact to explain away, and exclude it from the averages in Table~\ref{tab:results} by definition (recall and NDCG are undefined with zero relevant documents), rather than silently treating it as a zero score.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+This benchmark's central contribution is not a claim that semantic retrieval beats lexical retrieval, or vice versa, on company search; Section~\ref{sec:results} shows the two methods trade off in a query-dependent, explainable way, and a 24-query, two-retriever benchmark is not the right scale to make a definitive claim either way. The contribution is the resource and the methodology for building it: a reproducible way to construct a company-retrieval evaluation benchmark, including relevance labels, from a public dataset that lacks the one field the task depends on most, together with a documented, twice-validated procedure for trusting an LLM judge without a second paid model in the loop.
+
+Several limitations should inform how this benchmark is used. The relevance labels are silver, not gold; they are validated against a different model family and against one human annotator's blind judgement, not against a panel of independent human experts, and the thesis's own stronger gold-standard construction (an expanded, actively-sampled core, judged by multiple humans) was not replicated here given the scope of this work. The query set (24) and the retriever comparison (two methods) are both narrower than the thesis's own (101 queries, multiple dense models and a learned fusion ranker); both are natural, inexpensive extensions using the same pipeline, since every component, pooling, judging, and scoring, is already built and validated. The dataset's documented coverage gaps, geographic (particularly Eastern Europe, East Asia, and, concretely, Germany) and by company size (particularly micro companies), are properties of the underlying public dataset, not artefacts of this paper's construction, and any downstream use of this benchmark should account for them rather than treat it as representative of company populations it under-covers. Finally, while the released dataset contains only PDL's own fields and our generated descriptions, never ISTARI's proprietary data, the validation statistics in Section~\ref{subsec:generation} were computed against that proprietary data; we report the aggregate statistics here as evidence the generation method works, without releasing the proprietary summaries themselves.
+
+\section{Data and Code Availability}
+\label{sec:availability}
+
+We intend to release the generated-description dataset (PDL's own fields together with our generated summaries and keywords, excluding any proprietary data), the query set, the pooled candidates, the silver relevance labels, the human-labelled validation sample, and all generation, pooling, judging, and evaluation code. Release packaging, licensing confirmation, and any required sign-off are in progress at the time of writing and are tracked separately from this draft.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to answer whether a company-retrieval evaluation methodology built on proprietary data, including the methodology's own correction for a circular, production-derived evaluation protocol, could be reproduced entirely on public data. We find that it can, provided the public dataset's suitability is measured rather than assumed, its missing fields are closed with a validated generation procedure rather than a token gesture, and a cost-constrained single-judge evaluation design is checked directly against independent evidence rather than defended by assertion. The resulting open benchmark shows a coherent, explainable pattern of complementary strengths between lexical and dense retrieval, and is released, together with the full pipeline that built it, so that company-retrieval research can be reproduced and extended without requiring access to any proprietary system.
+
+\bibliography{references}
+
+\end{document}

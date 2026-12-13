@@ -1,0 +1,29 @@
+NAME    ID    SIZE    PROCESSOR    UNTIL 
+time=2026-11-18T04:20:39.104+01:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-86119d56-fac5-715b-8a90-e67cb5360c87 library=cuda variant=v12 compute=9.0 driver=13.4 name="NVIDIA H100" total="93.1 GiB" available="92.6 GiB"
+[Load] 42,362 pooled candidates available across 24 queries
+FULL RUN: judging all 42362 candidates across 24 queries
+[Resume] 907 cached entries loaded
+  row 500/42362, 1379 judged so far
+  row 1000/42362, 1876 judged so far
+  row 1500/42362, 2367 judged so far
+  row 2000/42362, 2843 judged so far
+  row 2500/42362, 3335 judged so far
+  row 3000/42362, 3828 judged so far
+  row 3500/42362, 4328 judged so far
+Caught interrupt/time-limit signal, stopping this run...
+Final output already exists, run is complete, not resubmitting.
+
+============================= JOB FEEDBACK =============================
+
+NodeName=uc3n105
+Job ID: 8831475
+Cluster: uc3
+User/Group: ma_mpandya/ma_ma
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 24
+CPU Utilized: 00:00:09
+CPU Efficiency: 0.02% of 10:38:48 core-walltime
+Job Wall-clock time: 00:26:37
+Memory Utilized: 1.37 GB
+Memory Efficiency: 0.72% of 188.77 GB (188.77 GB/node)

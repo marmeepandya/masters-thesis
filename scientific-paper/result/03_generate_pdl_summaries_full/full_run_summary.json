@@ -1,0 +1,12 @@
+{
+  "full_overlap_n": 121300,
+  "scrape_success_rate_pct": 90.7,
+  "llm_success_rate_pct": 100.0,
+  "n_scored": 121300,
+  "mean_similarity_to_real_goi_summary": 0.816,
+  "median_similarity_to_real_goi_summary": 0.885,
+  "pct_below_0.3_similarity": 3.7,
+  "pct_above_0.6_similarity": 88.7,
+  "ollama_model": "qwen2.5:14b",
+  "llm_workers": 6
+}

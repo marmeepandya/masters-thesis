@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pipeline Overview">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="a" value="PDL Free Company Dataset&#10;23.1M domains, no description field" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="190" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b" value="Phase 1: Dataset Comparison&#10;40.4% domain overlap with GOI&#10;-&gt; 121,300 overlap companies" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="270" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c" value="Phase 2: Pilot Generation&#10;scrape + qwen2.5:14b, n=400&#10;mean sim vs. real GOI = 0.809" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="510" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d" value="Phase 3: Full-Scale Generation&#10;all 121,300 companies&#10;mean sim = 0.816, 88.7% &gt; 0.6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="750" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e" value="Phase 4a: Query Set&#10;24 queries, industry-diverse +&#10;2 deliberate weak-coverage tests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f" value="Phase 4b: Pooling&#10;BM25 + MiniLM, top-20 each&#10;907 pooled candidates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="220" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g" value="Phase 4c: LLM Judging&#10;qwen2.5:14b, corrected rubric&#10;silver labels 0 / 1 / 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="220" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="h" value="Phase 4d: Evaluation&#10;Precision / Recall / NDCG@5,10,20&#10;BM25 vs. MiniLM dense" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="760" y="220" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v1" value="Validation: cross-judge&#10;llama3.1:8b vs. qwen2.5:14b&#10;kappa = 0.334 (explained, not bias)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="380" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="v2" value="Validation: human blind label&#10;Marmee, n=144, blind to silver labels&#10;kappa = 0.721 (3-class) / 0.816 (binary)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="380" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="f" target="g"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="g" target="h"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#d79b00;" edge="1" parent="1" source="v1" target="g"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#d79b00;" edge="1" parent="1" source="v2" target="h"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

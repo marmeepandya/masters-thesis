@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[usenames,dvipsnames]{xcolor}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\title{Companion Paper: Research Log}
+\author{Marmee Pandya}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose of This Log}
+
+This is a running record of what has been done, why, and what it found, for the companion scientific paper that would sit alongside the thesis. It is not the paper itself. It exists so that when the paper is actually written, the reasoning and evidence behind every decision (why this dataset, why this generation method, what the numbers were) is already written down rather than reconstructed from memory. Update this file as work continues, do not let it go stale.
+
+\section{Background and Motivation}
+
+The thesis's entire pipeline runs on ISTARI's proprietary Global Organisation Index (GOI). A companion paper intended for publication needs a dataset other researchers can actually access, which GOI cannot provide. The first open question for the paper was therefore not a research question at all, but an infrastructure one: is there a public dataset similar enough to GOI that the thesis's methodology could be meaningfully demonstrated on it.
+
+People Data Labs' Free Company Dataset (PDL) was identified as the candidate. It is a large, publicly downloadable company dataset (35,828,989 raw records, 23,079,155 unique domains after normalisation), comparable in scale to GOI's full $\sim$20 million organisations.
+
+\section{Phase 1: Is PDL a Usable Substitute for GOI?}
+\label{sec:phase1}
+
+\textbf{Notebook:} \texttt{01\_compare\_istari\_pdl\_datasets.ipynb} \\
+\textbf{Slide deck:} \texttt{PDL\_vs\_GOI\_comparison.pptx} (prepared for discussion with Ralph)
+
+\subsection{Method}
+
+GOI's random, query-independent 300,000-company sample (not the query-derived corpus used in the thesis itself, to avoid a search-topic-skewed comparison) was compared against the full PDL file, streamed line by line since the raw file is 10.7GB. Companies were matched by normalised domain (lowercase, protocol and \texttt{www.} stripped).
+
+\subsection{Findings}
+
+\paragraph{Schema compatibility.} Most firmographic fields map reasonably well: \texttt{domain}$\leftrightarrow$\texttt{website}, \texttt{name}$\leftrightarrow$\texttt{name}, \texttt{country}$\leftrightarrow$\texttt{country}, \texttt{state}$\leftrightarrow$\texttt{region} (approximate), \texttt{organization\_size}$\leftrightarrow$\texttt{size} (different bucket boundaries), \texttt{nace\_code}$\leftrightarrow$\texttt{industry} (different taxonomies entirely, NACE versus a free-text/LinkedIn-style label).
+
+\paragraph{The critical gap.} PDL has \textbf{no free-text company description field at all}. Its full schema is \texttt{id, website, name, founded, size, locality, region, country, industry, linkedin\_url}. The thesis's entire retrieval approach is built on embedding GOI's \texttt{summary} field, so this gap is not cosmetic, it removes the one field the whole methodology depends on most.
+
+\paragraph{Domain overlap.} 121,300 of the 300,000 GOI sample companies (40.43\%) were found in PDL by domain. This is the strongest single piece of evidence that the two datasets describe substantially the same real-world population of companies, not two unrelated samples. (This is only 0.53\% of PDL's own 23.08 million domains, expected given PDL's much larger raw size.)
+
+\paragraph{Where the overlap is uneven.} Raw overlap is a blunt number, overlap \emph{rate} was also checked by country, industry, and company size:
+\begin{itemize}
+\item \textbf{Geography is the weak dimension.} Overlap rate ranges from 66\% (Brazil) down to 6.4\% (Russia), roughly a 10$\times$ spread. The Americas, India, and the UK are well covered; East Asia and Eastern Europe are not. Notably, \textbf{Germany}, GOI's second-largest country by volume, sits at only 29.8\% overlap, well below the 40.4\% average.
+\item \textbf{Industry (NACE section) holds up much better.} Overlap rate ranges 27--55\%, roughly 2$\times$, not 10$\times$. No industry is badly abandoned by PDL.
+\item \textbf{Company size is a real, intuitive gap.} Micro companies (0--9 employees), GOI's single largest size bucket at 43\% of the sample, sit at only 29.9\% overlap, well below Small/Medium/Large (47--53\%). PDL is measurably weaker exactly where GOI has the most mass.
+\end{itemize}
+
+\subsection{Verdict (as presented to Ralph)}
+
+PDL is a defensible substitute for company \emph{identity} (who exists, where, roughly what size and industry), but not yet for the retrieval task itself, because of the missing description field. Three ways forward were proposed: (1) scope the paper's PDL-derived sample to well-covered countries/sizes and disclose this as a limitation, (2) source descriptions separately (scrape + generate) and treat this as real added work rather than a footnote, (3) use PDL purely for company identity paired with freshly generated text. Option (2) is what was pursued next.
+
+\section{Phase 2: Pilot, Generating Summaries for 400 Companies}
+\label{sec:phase2}
+
+\textbf{Notebook:} \texttt{02\_generate\_pdl\_summaries\_pilot.ipynb} \\
+\textbf{Run script:} \texttt{run3.sh} (SLURM, \texttt{gpu\_a100\_il}) \\
+\textbf{Result:} \texttt{result/02\_generate\_pdl\_summaries\_pilot/pilot\_summary.json}
+
+\subsection{Method}
+
+For a GOI-style \texttt{summary} field to exist for PDL companies, it has to come from somewhere. The approach mirrors how GOI's own summary field was built: scrape each company's homepage (title, meta description, a short visible-text excerpt), then ask a local LLM (\texttt{qwen2.5:14b} via Ollama) to synthesise a 2--4 sentence description plus 8--10 keywords from that scraped text and PDL's own structured fields (name, industry, size, country).
+
+Crucially, the pilot sampled 400 companies specifically from the 121,300-company GOI$\leftrightarrow$PDL overlap set (seed 42), because those companies already have a \emph{real} GOI summary to score the generated one against. GOI's real summary was deliberately withheld from the generation prompt, it was only used afterward for scoring.
+
+\subsection{Findings}
+
+Scraping succeeded for 360/400 companies (90.0\%). LLM synthesis succeeded for all 400/400 (100\%), taking 622 seconds total on an A100 GPU ($\sim$1.56s/company, sequential).
+
+Generated summaries were scored against GOI's real summary for the same company via MiniLM cosine similarity (the same embedding model used throughout the thesis):
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Mean similarity & 0.809 \\
+Median similarity & 0.871 \\
+Below 0.3 (likely poor match) & 3.2\% \\
+Above 0.6 (likely good match) & 88.5\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Five spot-checked examples were read manually, not just scored. The generation approach behaved sensibly on low-information cases too: for one company whose scrape returned almost nothing, the model said plainly that it lacked information rather than inventing a plausible-sounding description.
+
+\subsection{Verdict}
+
+The pilot validates the generation approach. Quality is strong enough (88.5\% above the 0.6 threshold, a bar the thesis itself treats as a reasonable good-match cutoff elsewhere) to justify scaling up to the full overlap set.
+
+\section{Phase 3: Full-Scale Generation, All 121,300 Overlap Companies}
+\label{sec:phase3}
+
+\textbf{Notebook:} \texttt{03\_generate\_pdl\_summaries\_full.ipynb} \\
+\textbf{Run script:} \texttt{run4.sh} (SLURM) \\
+\textbf{Status: complete.} Job 7921057 ran 18h49m on \texttt{gpu\_h100} and finished on its own, no resubmission needed.
+
+\subsection{Why this needed real engineering changes, not just a bigger number}
+
+At the pilot's observed rate (1.56s/company, sequential), all 121,300 companies would take roughly 52 hours end to end, too long for a single GPU allocation with any safety margin, and too fragile to survive an unattended multi-day run unattended. Three changes were made:
+
+\begin{enumerate}
+\item \textbf{Parallel LLM calls.} The pilot's job statistics showed only 1.2\% CPU efficiency (almost all wall time was idle, waiting on network or GPU), confirming real headroom to parallelise. The full run uses 6 concurrent workers against Ollama (\texttt{OLLAMA\_NUM\_PARALLEL=6}) instead of one call at a time.
+\item \textbf{Resumable checkpointing.} Both scraping (checkpointed every 2,000 completions, to \texttt{scrape\_checkpoint.csv}) and LLM synthesis (every 500, to \texttt{llm\_checkpoint.csv}) write incrementally and skip already-completed domains on restart. This is the single most important change: a multi-hour unattended job that cannot resume cleanly after an interruption is not usable for this scale of work.
+\item \textbf{Automatic resubmission.} \texttt{run4.sh} uses \texttt{\#SBATCH --signal=B:USR1@180} so SLURM warns the script 180 seconds before it will be killed, for any reason (walltime, preemption, etc). A trap on that signal (and on \texttt{SIGTERM}, covering a manual \texttt{scancel}) stops the run cleanly and resubmits itself via \texttt{sbatch} if the final output does not yet exist, capped at 30 resubmissions as a safety limit, with a stop-file escape hatch (\texttt{logs/.stop\_resubmit}) to deliberately halt the chain. This logic was tested in isolation (four scenarios: resubmit when incomplete, skip when done, skip when stopped, skip at the resubmission cap) before being trusted with a real multi-day run.
+\end{enumerate}
+
+\subsection{Scheduling note}
+
+The job was first submitted to \texttt{gpu\_a100\_il} (job 7921032), which had an estimated $\sim$4-day queue wait due to priority congestion. \texttt{gpu\_h100} was checked and found completely empty (0 queued jobs), so the job was cancelled before it started (no work lost) and resubmitted there (job 7921057), cutting the estimated start to roughly 12 hours out. H100 is also strictly faster than A100 for this workload, so this was a pure improvement, not a tradeoff.
+
+\subsection{Outputs and findings}
+
+\texttt{result/03\_generate\_pdl\_summaries\_full/pdl\_summaries\_full.csv} holds every overlap company with its generated summary, keywords, and similarity score against its real GOI summary; \texttt{full\_run\_summary.json} holds the aggregate statistics below. Because every company in the overlap set has a real GOI summary, this is a complete validation across all 121,300 companies, not a 400-company estimate.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Scrape success rate & 90.7\% \\
+LLM synthesis success rate & 100.0\% \\
+Mean similarity & 0.816 \\
+Median similarity & 0.885 \\
+Below 0.3 (likely poor match) & 3.7\% \\
+Above 0.6 (likely good match) & 88.7\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These numbers are close to the pilot's (Section~\ref{sec:phase2}: mean 0.809, 88.5\% above 0.6), which is itself a useful finding: the pilot's 400-company estimate held up at 300$\times$ the scale, so the generation approach is not just plausible on a small sample, it is reliable across the full, geographically and size-uneven overlap set.
+
+\section{Phase 4: Retrieval and Evaluation Pipeline on PDL}
+\label{sec:phase4}
+
+\textbf{Notebooks:} \texttt{04\_build\_pdl\_query\_set.ipynb}, \texttt{05\_pdl\_pooling.ipynb}, \texttt{06\_pdl\_judging.ipynb}, \texttt{07\_pdl\_evaluation.ipynb}, \texttt{08\_pdl\_self\_label\_kappa.ipynb} \\
+\textbf{Status: notebook 04 complete; notebook 05 running on the cluster as of this entry; 06--08 not yet run.}
+
+\subsection{Resolving the ground-truth question}
+
+Section~\ref{sec:open-questions}'s largest open question, what serves as retrieval ground truth when ISTARI's production rankings cannot be reused, is resolved by porting the thesis's own \texttt{65\_production\_independent\_pooling.ipynb}/\texttt{66\_production\_independent\_judging.ipynb}/\texttt{67\_production\_independent\_evaluation.ipynb}/\texttt{68\_interrater\_agreement.ipynb} pipeline (originally built to be independent of ISTARI's production system in the first place) rather than designing a new evaluation protocol from scratch. Two deliberate departures from the original, given this is a companion paper on a tighter timeline, not a second thesis:
+
+\begin{enumerate}
+\item \textbf{One LLM judge, not two.} Notebook 06 uses the local Ollama \texttt{qwen2.5:14b} model already validated in Phases 2--3, instead of the thesis's paid Claude Sonnet~5 + Gemini~3.6~Flash pair, avoiding new API cost and quota setup. Since there is no second judge, every judged candidate becomes a silver label directly (no unanimous/manual-tie-break split as in notebook 66). The reliability check for this single judge is notebook 08, a blind self-label sample scored against the silver labels with Cohen's kappa, playing the role notebook 72 played for the thesis's own LLM-LLM agreement.
+\item \textbf{Two retrievers, one corpus tier.} Notebook 05 pools BM25 and MiniLM dense retrieval only (not the thesis's 3-model dense ensemble), over the single full PDL overlap corpus (not four scaled tiers), since this paper is not making a corpus-scaling claim.
+\end{enumerate}
+
+\subsection{Query set}
+
+Notebook 04 reuses 24 of the thesis's 101 query \emph{strings} (e.g.\ ``software companies''), never the production search results attached to them in the original query files, those are ISTARI's proprietary output. Selection favours industry diversity (Phase 1 found industry overlap holds up reasonably evenly, 27--55\%), while deliberately keeping two geography-explicit queries (\texttt{renewable energy companies in Germany}, \texttt{tech companies in Munich}) despite Germany's below-average overlap (29.8\%, Section~\ref{sec:phase1}), so the paper can show how retrieval behaves in a weak-coverage region rather than silently excluding that case.
+
+\subsection{Guardrail}
+
+The pooling and evaluation notebooks build their retrieval corpus only from PDL fields and \texttt{summary\_generated}, never from \texttt{goi\_summary\_real} (present in \texttt{pdl\_summaries\_full.csv} only for Phase 2/3's own validation scoring against real GOI data). Using it in retrieval would quietly turn the ``open dataset'' paper into one built on ISTARI's real summaries under another name.
+
+\subsection{Debugging notebook 05}
+
+Three bugs surfaced, in order, the first time notebook 05 was actually run (all fixed, same session):
+
+\begin{enumerate}
+\item \textbf{Malformed keyword field for one company.} A single row (index 32009, among 121,300) has a garbled \texttt{keywords\_generated} value from the Phase 3 full run, some leaked Chinese text plus a nested list instead of a flat list of strings, so \texttt{ast.literal\_eval} parsed it into a list containing another list. Joining that into the BM25 text with \texttt{" ".join(kws)} crashed on the one row where a ``keyword'' was itself a list, not a string. Fixed by filtering the parsed keyword list to string elements only before joining, so this one row degrades gracefully (loses its keywords, keeps everything else) instead of crashing the whole pooling run.
+\item \textbf{Missing NLTK tokenizer data.} \texttt{word\_tokenize} needs the \texttt{punkt}/\texttt{punkt\_tab} NLTK resources, which notebook 01 in the main thesis already downloads before its own BM25 step, but that download call was missing from the ported notebook. Fixed by adding the same two \texttt{nltk.download(...)} calls notebook 01 uses.
+\item \textbf{Stale MiniLM cache path.} \texttt{common-commands.md}'s documented local MiniLM snapshot path pointed to a snapshot hash that no longer exists in the actual HuggingFace cache (the cache was evidently refreshed at some point after that doc was written). Fixed by resolving the snapshot directory dynamically (globbing for whatever hash is actually present) instead of hardcoding one, so this does not silently break again the next time the cache changes.
+\end{enumerate}
+
+\subsection{Pilot review catches a systematic judge error}
+
+Before scaling notebook 06 past its 3-query, 118-candidate pilot, Marmee manually read all 118 silver labels against their reasons, exactly the point of piloting before committing to the full 907. The pilot's label distribution was 0:7, 1:47, 2:64. Manual review found 7 of the 64 label-2 rows (2 software, 5 healthcare) were systematically mislabeled: companies whose core business is serving, billing, insuring, or aggregating/reviewing the query's target industry (a medical billing vendor, an insurance broker, a software comparison site, a venture-capital firm that owns software companies) were being scored as if they were themselves in that industry. One label-1 row was also found to be too generous in the other direction, a transportation company's minor healthcare-worker discount program is too tangential a connection to count as even partially relevant.
+
+The original judge prompt's own venture-capital example had, confusingly, filed this exact pattern under \emph{0 = not relevant} rather than 1, when in fact a company whose core business is serving an industry (not merely mentioning it in passing) has a real, if indirect, connection. The prompt (notebook 06) was revised to state this distinction explicitly: core business of serving/managing the target industry $\to$ 1, incidental/passing mention only $\to$ 0. The pilot's cache and silver labels were cleared afterward so the full run judges every candidate under the corrected rubric, rather than mixing pre-fix and post-fix labeling criteria across the dataset. The three Germany-query findings from the same review (weak coverage is genuine signal, not judge confusion; all 7 label-0s came from MiniLM-only retrieval, none from BM25) are unaffected by this fix and still hold.
+
+The prompt fix was then confirmed directly: the pilot was re-run from a cleared cache, and every one of the 7 flagged label-2 rows moved to 1, and the flagged label-1 row (the transportation discount case) moved to 0, exactly as intended, no other labels shifted unexpectedly.
+
+\subsection{A same-model circularity concern, checked directly rather than assumed}
+
+Marmee raised a sharp methodological concern: \texttt{qwen2.5:14b} both generated the PDL company summaries (Phases 2--3) and judges their relevance to a query (notebook 06), raising the possibility of self-preference bias, a model being unusually convinced by text written in its own style, a different but related problem to the thesis's production-circularity finding (Section~\ref{sec:open-questions} already flagged this as a risk before it was acted on). Rather than treat this as resolved by caveat, notebook 06b judges the same 118-candidate pilot with \texttt{llama3.1:8b} (a different model family, already cached locally, no new download) and computes cross-judge Cohen's kappa against \texttt{qwen2.5:14b}'s labels on the same candidates.
+
+The raw kappa was low, 0.334 (3-class), 0.345 (binary), well below the thesis's own 96.5\% LLM-LLM pilot agreement. Reading the actual disagreements rather than stopping at the number changes the interpretation substantially: 43 of the 47 disagreements are the same shape, \texttt{llama3.1:8b} rates 2 exactly the companies Marmee's manual review and the resulting prompt fix (above) established should be 1, the billing/aggregator/VC-style cases. This is evidence that the smaller 8B \texttt{llama3.1:8b} applies the corrected rubric's core-business-versus-incidental distinction less consistently than \texttt{qwen2.5:14b}, not evidence that \texttt{qwen2.5:14b} is inflating its own labels. The remaining 4 disagreements are genuine, defensible 0-versus-1 boundary calls in both directions, with one minor residual inconsistency surfaced on \texttt{qwen2.5:14b}'s side (\emph{dutch solar energy} rated 0 despite the rubric's own geography-near-miss rule, already correctly applied to a comparable case, \emph{alliance for rural electrification}, rated 1), worth a light spot-check later but not symptomatic of a broader problem.
+
+\subsection{Phase 4 results}
+
+With the corrected prompt validated twice over (human review, cross-judge check), the full 907-candidate run (notebook 06) produced silver labels: 0:134 (14.8\%), 1:353 (38.9\%), 2:420 (46.3\%). Notebook 07's evaluation (BM25 vs.\ MiniLM dense, precision/recall/nDCG@5/10/20 against these labels) found a pattern consistent with the pilot's own qualitative finding that every pilot-stage irrelevant label traced back to dense retrieval alone:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Method & Precision@20 & Recall@20 & NDCG@20 \\
+\midrule
+BM25 & 0.498 & 0.613 & 0.592 \\
+MiniLM (dense) & 0.454 & 0.517 & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+MiniLM edges ahead at shallow cut-offs (NDCG@5: 0.551 vs.\ 0.522), but BM25 pulls further ahead at depth, both in recall and precision, consistent with dense retrieval surfacing more near-miss noise the deeper the list goes. One query, \texttt{tech companies in Munich}, the second deliberately weak-coverage test query alongside the Germany renewable-energy one, returned zero label-2 candidates in its entire pooled set under either retriever, an extreme, concrete instance of Phase 1's coverage-skew finding rather than an evaluation artefact, and is reported as such (excluded from the recall/nDCG average by definition, not silently zeroed).
+
+\subsection{Notebook 08: self-label kappa, and a cache-overwrite bug}
+
+Marmee blind-labeled notebook 08's 144-candidate export (144, not the full 150 target, \texttt{SAMPLE\_SIZE // 24 queries} rounds down per query) without seeing the silver judge's labels. Scoring initially showed 0 matched rows and \texttt{NaN} kappa, traced to a real bug: Part 1's export cell had no guard against an already-labeled file, so re-running the notebook to reach Part 2 silently re-executed Part 1 first, overwriting the filled-in \texttt{blind\_label\_sample.xlsx} with a fresh, blank-labeled copy before Part 2 ever read it. Marmee's actual labeled file had been saved separately and was restored from it; the export cell was then fixed to skip re-exporting whenever the target file already exists, so this cannot silently destroy labeling work again.
+
+With the real labels restored, the result is strong: 3-class Cohen's kappa of 0.721 (``substantial agreement''), binary (relevant $\geq$2 vs.\ not) kappa of 0.816 (``almost perfect agreement''), both above the thesis's own self-label precedent of 0.603. 25 of 144 candidates disagree, none traced to a systematic pattern the way the earlier prompt-fix review found. Combined with the cross-judge check (Section~\ref{sec:open-questions} risk, now addressed above), the single-judge silver standard has two independent forms of validation: agreement with a different model family, and agreement with a blind human reader, both landing above the thesis's own comparable benchmarks.
+
+\subsection{What still needs to happen}
+
+Phase 4's pipeline (notebooks 04--08) is now complete and validated end to end at a pool depth of 20. Remaining: (1) decide with Ralph on authorship, scope, and ISTARI sign-off for publishing the GOI-derived validation statistics (see \texttt{action\_plan/paper\_action\_plan.tex} for the full decision list); (2) begin drafting the paper itself using this research log's Phases 1--4 as the methods section's source material; (3) Section~\ref{sec:phase4b}, below.
+
+\section{Phase 4b: Deepening the Pool to Match the Thesis's Original Ambition}
+\label{sec:phase4b}
+
+Marmee pointed out, correctly, that the thesis's own silver-standard construction section (\texttt{thesis.tex}, Section ``Building the Silver Standard'') states the actual pooling depth used there (top-20 per source $\times$ 6 sources, 82.3 candidates/query average) was ``a substantially smaller and more tractable set than the original 1{,}000-per-query pool'', cut specifically because judging at that depth with paid API judges was estimated at \$22{,}000--28{,}000. That cost constraint does not apply to this paper's local, free judge, so pooling and judging at the originally intended depth is now affordable and was adopted: \texttt{POOL\_K} raised from 20 to 1{,}000 in notebook 05 (BM25 and MiniLM top-1{,}000 per query each, union), an estimated $\sim$38{,}000 pooled candidates across the 24 queries, versus 907 at depth 20.
+
+Two efficiency fixes were made alongside the depth change, both preventing real waste rather than cosmetic cleanup. First, notebook 05's MiniLM company-embedding step (1h16m for all 121,300 companies, confirmed from the prior run's own output) had no check for its own cached output file and would have unconditionally re-run on every re-execution; it now loads the cached \texttt{company\_embeddings\_minilm.npy} when present. Second, notebook 06's judging loop wrote the entire (growing) cache dictionary to disk after every single candidate, reasonable at 907 candidates but real, avoidable I/O overhead approaching quadratic cost at $\sim$38{,}000; it now checkpoints every 50 candidates instead, still resumable, losing at most 50 candidates of work on interruption rather than the full run.
+
+\texttt{run6.sh} was updated to match the now multi-hour runtime: an 8-hour budget (extrapolated from the measured 907-candidate rate of 6.5 minutes on \texttt{gpu\_h100}) and the same signal-based auto-resubmit machinery \texttt{run4.sh} used for Phase 3's 18h49m generation job, rather than hoping a single allocation is enough. The existing 907 judged candidates in \texttt{judge\_cache.json} remain fully valid and will be skipped rather than re-judged, since depth-1{,}000 rankings are a strict extension of depth-20 rankings for the same retrieval method, the old pool is a proper subset of the new one. The same holds for notebook 08's existing human validation (144 candidates, kappa 0.721/0.816), which does not need to be redone. Notebook 07's \texttt{K\_VALUES} was extended to \texttt{[5, 10, 20, 50, 100, 300, 500, 1{,}000]} to match the thesis's own reported cutoffs, directly enabling a Recall@1{,}000 comparison once the deeper judging run completes.
+
+\textbf{Status: notebooks updated, full re-run not yet executed.} The paper draft (\texttt{paper/main.tex}) still reports the depth-20 results and will need its Results section refreshed once this run produces a new \texttt{silver\_labels.json} and \texttt{pdl\_eval\_summary.csv}.
+
+\section{Open Questions and Next Steps}
+\label{sec:open-questions}
+
+These are not yet decided. They are listed here explicitly so they do not get silently assumed later.
+
+\begin{enumerate}
+\item \textbf{Evaluation ground truth for the paper.} \textbf{Addressed in Phase 4} (Section~\ref{sec:phase4}): port the thesis's production-independent pooling/judging/evaluation pipeline to PDL, with a single local LLM judge and a self-label kappa check in place of the thesis's second paid judge. Scaffolded, not yet run, so the open item now is whether the resulting numbers hold up once notebooks 04--08 are actually executed, not what the protocol should be.
+\item \textbf{Paper scope and research questions.} Not yet defined. Options include: a direct replication of the thesis's RQs on the open dataset; a narrower methodology paper specifically about open-dataset substitution and LLM-based field backfilling; or something else. No decision has been made.
+\item \textbf{Query set.} \textbf{Addressed in Phase 4}: 24 of the thesis's 101 query strings reused (text only, not the attached production results), chosen for industry diversity plus two deliberate geography-weak test cases. Still open: whether 24 queries is enough for a paper-grade claim, or whether this needs expanding once Phase 4's first results come back.
+\item \textbf{Retrieval pipeline on the generated summaries.} \textbf{Addressed in Phase 4}: BM25 + MiniLM dense pooling and evaluation, scaffolded in notebooks 05 and 07. Not yet run.
+\item \textbf{Venue, format, length, authorship.} Not discussed.
+\end{enumerate}
+
+\end{document}

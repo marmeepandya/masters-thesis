@@ -1,0 +1,33 @@
+NAME    ID    SIZE    PROCESSOR    UNTIL 
+time=2026-11-16T14:24:29.813+01:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-1c51da16-8d5a-94f6-0b4d-9626ea14f899 library=cuda variant=v12 compute=9.0 driver=13.4 name="NVIDIA H100" total="93.1 GiB" available="92.6 GiB"
+[Load] 907 pooled candidates available across 24 queries
+PILOT MODE: judging 118 candidates across 3 queries
+[Resume] 0 cached entries loaded
+  row 25/118, 25 judged so far
+  row 50/118, 50 judged so far
+  row 75/118, 75 judged so far
+  row 100/118, 100 judged so far
+  row 118/118, 118 judged so far
+[Done] Judging complete.
+[Save] 118/118 candidates got a usable silver label
+silver_label
+0     9
+1    60
+2    49
+Name: count, dtype: int64
+Job complete!
+
+============================= JOB FEEDBACK =============================
+
+NodeName=uc3n107
+Job ID: 8810473
+Cluster: uc3
+User/Group: ma_mpandya/ma_ma
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 24
+CPU Utilized: 00:00:03
+CPU Efficiency: 0.13% of 00:37:36 core-walltime
+Job Wall-clock time: 00:01:34
+Memory Utilized: 1.21 GB
+Memory Efficiency: 0.64% of 188.77 GB (188.77 GB/node)

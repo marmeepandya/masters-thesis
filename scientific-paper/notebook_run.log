@@ -1,0 +1,7 @@
+GpuFreq=control_disabled
+[NbConvertApp] Converting notebook 02_generate_pdl_summaries_pilot.ipynb to notebook
+/pfs/data6/home/ma/ma_ma/ma_mpandya/Thesis/thesis/lib64/python3.12/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-10-06T16:01:55.934] error: *** STEP 7494974.8 ON uc2n579 CANCELLED AT 2026-10-06T16:01:55 DUE to SIGNAL Terminated ***
+srun: error: uc2n579: task 0: Terminated

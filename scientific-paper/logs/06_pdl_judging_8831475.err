@@ -1,0 +1,13 @@
+[?25lpulling manifest ⠋ [?25h[?25l[2K[1Gpulling manifest ⠙ [?25h[?25l[2K[1Gpulling manifest ⠹ [?25h[?25l[2K[1Gpulling manifest ⠸ [?25h[?25l[2K[1Gpulling manifest ⠼ [?25h[?25l[2K[1Gpulling manifest ⠴ [?25h[?25l[2K[1Gpulling manifest ⠦ [?25h[?25l[2K[1Gpulling manifest 
+pulling 2049f5674b1e... 100% ▕████████████████▏ 9.0 GB                         
+pulling 66b9ea09bd5b... 100% ▕████████████████▏   68 B                         
+pulling eb4402837c78... 100% ▕████████████████▏ 1.5 KB                         
+pulling 832dd9e00a68... 100% ▕████████████████▏  11 KB                         
+pulling db59b814cab7... 100% ▕████████████████▏  488 B                         
+verifying sha256 digest 
+writing manifest 
+success [?25h
+[NbConvertApp] Converting notebook 06_pdl_judging.ipynb to script
+/pfs/data6/home/ma/ma_ma/ma_mpandya/Thesis/thesis/lib64/python3.12/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+[NbConvertApp] Writing 9217 bytes to 06_pdl_judging.py

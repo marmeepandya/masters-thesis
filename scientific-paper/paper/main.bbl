@@ -1,0 +1,94 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Buckley and Voorhees(2004)]{buckley2004retrieval}
+Chris Buckley and Ellen~M. Voorhees.
+\newblock Retrieval evaluation with incomplete information.
+\newblock In \emph{Proceedings of the 27th Annual International ACM SIGIR
+  Conference on Research and Development in Information Retrieval}, pages
+  25--32, 2004.
+\newblock \doi{10.1145/1008992.1009000}.
+
+\bibitem[Cohen(1960)]{cohen1960coefficient}
+Jacob Cohen.
+\newblock A coefficient of agreement for nominal scales.
+\newblock \emph{Educational and Psychological Measurement}, 20\penalty0
+  (1):\penalty0 37--46, 1960.
+\newblock \doi{10.1177/001316446002000104}.
+
+\bibitem[Gerling(2023)]{gerling2023company}
+Christopher Gerling.
+\newblock Company2vec: German company embeddings based on corporate websites,
+  2023.
+
+\bibitem[Karpukhin et~al.(2020)Karpukhin, O{\u{g}}uz, Min, Lewis, Wu, Edunov,
+  Chen, and Yih]{karpukhin2020dense}
+Vladimir Karpukhin, Barlas O{\u{g}}uz, Sewon Min, Patrick Lewis, Ledell Wu,
+  Sergey Edunov, Danqi Chen, and Wen-tau Yih.
+\newblock Dense passage retrieval for open-domain question answering.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 6769--6781, 2020.
+
+\bibitem[Landis and Koch(1977)]{landis1977measurement}
+J.~Richard Landis and Gary~G. Koch.
+\newblock The measurement of observer agreement for categorical data.
+\newblock \emph{Biometrics}, 33\penalty0 (1):\penalty0 159--174, 1977.
+\newblock \doi{10.2307/2529310}.
+
+\bibitem[Peeters et~al.(2025)Peeters, Steiner, and Bizer]{peeters2025entity}
+Ralph Peeters, Aaron Steiner, and Christian Bizer.
+\newblock Entity matching using large language models.
+\newblock In \emph{Proceedings of the 28th International Conference on
+  Extending Database Technology (EDBT)}, 2025.
+
+\bibitem[Reimers and Gurevych(2019)]{reimers2019sentence}
+Nils Reimers and Iryna Gurevych.
+\newblock Sentence-{BERT}: Sentence embeddings using {S}iamese {BERT}-networks.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP-IJCNLP)}, pages 3982--3992, 2019.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009probabilistic}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 3\penalty0
+  (4):\penalty0 333--389, 2009.
+\newblock \doi{10.1561/1500000019}.
+
+\bibitem[Thakur et~al.(2021)Thakur, Reimers, R{\"u}ckl{\'e}, Srivastava, and
+  Gurevych]{thakur2021beir}
+Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and
+  Iryna Gurevych.
+\newblock {BEIR}: A heterogeneous benchmark for zero-shot evaluation of
+  information retrieval models.
+\newblock In \emph{Proceedings of the Neural Information Processing Systems
+  Track on Datasets and Benchmarks}, 2021.
+
+\bibitem[Thomas et~al.(2024)Thomas, Spielman, Craswell, and
+  Mitra]{thomas2024llmjudge}
+Paul Thomas, Seth Spielman, Nick Craswell, and Bhaskar Mitra.
+\newblock Large language models can accurately predict searcher preferences,
+  2024.
+
+\bibitem[Voorhees(2002)]{voorhees2002philosophy}
+Ellen~M Voorhees.
+\newblock The philosophy of information retrieval evaluation.
+\newblock In \emph{Evaluation of Cross-Language Information Retrieval Systems:
+  Second Workshop of the Cross-Language Evaluation Forum, CLEF 2001, Revised
+  Papers}, volume 2406 of \emph{Lecture Notes in Computer Science}, pages
+  355--370. Springer, 2002.
+\newblock \doi{10.1007/3-540-45691-0_34}.
+
+\bibitem[Zobel(1998)]{zobel1998reliable}
+Justin Zobel.
+\newblock How reliable are the results of large-scale information retrieval
+  experiments?
+\newblock In \emph{Proceedings of the 21st Annual International ACM SIGIR
+  Conference on Research and Development in Information Retrieval}, pages
+  307--314. ACM, 1998.
+\newblock \doi{10.1145/290941.291014}.
+
+\end{thebibliography}

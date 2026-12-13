@@ -1,0 +1,343 @@
+2026/11/16 13:06:36 routes.go:1186: INFO server config env="map[CUDA_VISIBLE_DEVICES:0 GPU_DEVICE_ORDINAL:0 HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_DEBUG:false OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11435 OLLAMA_INTEL_GPU:false OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/home/ma/ma_ma/ma_mpandya/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NUM_PARALLEL:0 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://*] OLLAMA_SCHED_SPREAD:false ROCR_VISIBLE_DEVICES:0 http_proxy: https_proxy: no_proxy:]"
+time=2026-11-16T13:06:36.145+01:00 level=INFO source=images.go:432 msg="total blobs: 18"
+time=2026-11-16T13:06:36.148+01:00 level=INFO source=images.go:439 msg="total unused blobs removed: 0"
+time=2026-11-16T13:06:36.161+01:00 level=INFO source=routes.go:1237 msg="Listening on 127.0.0.1:11435 (version 0.5.11)"
+time=2026-11-16T13:06:36.163+01:00 level=INFO source=gpu.go:217 msg="looking for compatible GPUs"
+time=2026-11-16T13:06:36.952+01:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-a8a34497-ac15-d4ae-48b4-36d54ff44546 library=cuda variant=v12 compute=9.0 driver=13.4 name="NVIDIA H100" total="93.1 GiB" available="92.6 GiB"
+[GIN] 2026/11/16 - 13:06:36 | 200 |   16.522989ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/16 - 13:06:37 | 200 |    1.480557ms |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/16 - 13:06:37 | 200 |    3.484552ms |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/11/16 - 13:06:37 | 200 |       13.83µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/11/16 - 13:06:37 | 200 |  641.393536ms |       127.0.0.1 | POST     "/api/pull"
+time=2026-11-16T13:06:43.335+01:00 level=INFO source=sched.go:714 msg="new model will fit in available VRAM in single GPU, loading" model=/home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 gpu=GPU-a8a34497-ac15-d4ae-48b4-36d54ff44546 parallel=4 available=99405332480 required="10.8 GiB"
+time=2026-11-16T13:06:43.621+01:00 level=INFO source=server.go:100 msg="system memory" total="755.6 GiB" free="705.6 GiB" free_swap="3.6 GiB"
+time=2026-11-16T13:06:43.623+01:00 level=INFO source=memory.go:356 msg="offload to cuda" layers.requested=-1 layers.model=49 layers.offload=49 layers.split="" memory.available="[92.6 GiB]" memory.gpu_overhead="0 B" memory.required.full="10.8 GiB" memory.required.partial="10.8 GiB" memory.required.kv="1.5 GiB" memory.required.allocations="[10.8 GiB]" memory.weights.total="8.9 GiB" memory.weights.repeating="8.3 GiB" memory.weights.nonrepeating="609.1 MiB" memory.graph.full="676.0 MiB" memory.graph.partial="916.1 MiB"
+time=2026-11-16T13:06:43.625+01:00 level=INFO source=server.go:380 msg="starting llama server" cmd="/pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/bin/ollama runner --model /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 --ctx-size 8192 --batch-size 512 --n-gpu-layers 49 --threads 96 --parallel 4 --port 38207"
+time=2026-11-16T13:06:43.627+01:00 level=INFO source=sched.go:449 msg="loaded runners" count=1
+time=2026-11-16T13:06:43.628+01:00 level=INFO source=server.go:557 msg="waiting for llama runner to start responding"
+time=2026-11-16T13:06:43.629+01:00 level=INFO source=server.go:591 msg="waiting for server to become available" status="llm server error"
+time=2026-11-16T13:06:43.645+01:00 level=INFO source=runner.go:936 msg="starting go runner"
+time=2026-11-16T13:06:43.646+01:00 level=INFO source=runner.go:937 msg=system info="CPU : LLAMAFILE = 1 | CPU : LLAMAFILE = 1 | cgo(gcc)" threads=96
+time=2026-11-16T13:06:43.647+01:00 level=INFO source=runner.go:995 msg="Server listening on 127.0.0.1:38207"
+time=2026-11-16T13:06:43.881+01:00 level=INFO source=server.go:591 msg="waiting for server to become available" status="llm server loading model"
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA H100, compute capability 9.0, VMM: yes
+load_backend: loaded CUDA backend from /pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/lib/ollama/cuda_v12/libggml-cuda.so
+load_backend: loaded CPU backend from /opt/bwhpc/common/cs/ollama/0.5.11/lib/ollama/libggml-cpu-icelake.so
+load_backend: loaded CPU backend from /pfs/data6/software_uc3/bwhpc/common/cs/ollama/0.5.11/lib/ollama/libggml-cpu-icelake.so
+llama_load_model_from_file: using device CUDA0 (NVIDIA H100) - 94800 MiB free
+llama_model_loader: loaded meta data with 34 key-value pairs and 579 tensors from /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 14B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 14B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-1...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 14B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-14B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 48
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 13824
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_K:  289 tensors
+llama_model_loader: - type q6_K:   49 tensors
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 152064
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 32768
+llm_load_print_meta: n_embd           = 5120
+llm_load_print_meta: n_layer          = 48
+llm_load_print_meta: n_head           = 40
+llm_load_print_meta: n_head_kv        = 8
+llm_load_print_meta: n_rot            = 128
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 128
+llm_load_print_meta: n_embd_head_v    = 128
+llm_load_print_meta: n_gqa            = 5
+llm_load_print_meta: n_embd_k_gqa     = 1024
+llm_load_print_meta: n_embd_v_gqa     = 1024
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 13824
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 1000000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 32768
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 14B
+llm_load_print_meta: model ftype      = Q4_K - Medium
+llm_load_print_meta: model params     = 14.77 B
+llm_load_print_meta: model size       = 8.37 GiB (4.87 BPW) 
+llm_load_print_meta: general.name     = Qwen2.5 14B Instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 'ÄĬ'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: offloading 48 repeating layers to GPU
+llm_load_tensors: offloading output layer to GPU
+llm_load_tensors: offloaded 49/49 layers to GPU
+llm_load_tensors:        CUDA0 model buffer size =  8148.38 MiB
+llm_load_tensors:   CPU_Mapped model buffer size =   417.66 MiB
+llama_new_context_with_model: n_seq_max     = 4
+llama_new_context_with_model: n_ctx         = 8192
+llama_new_context_with_model: n_ctx_per_seq = 2048
+llama_new_context_with_model: n_batch       = 2048
+llama_new_context_with_model: n_ubatch      = 512
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 1000000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_kv_cache_init: kv_size = 8192, offload = 1, type_k = 'f16', type_v = 'f16', n_layer = 48, can_shift = 1
+llama_kv_cache_init:      CUDA0 KV buffer size =  1536.00 MiB
+llama_new_context_with_model: KV self size  = 1536.00 MiB, K (f16):  768.00 MiB, V (f16):  768.00 MiB
+llama_new_context_with_model:  CUDA_Host  output buffer size =     2.40 MiB
+llama_new_context_with_model:      CUDA0 compute buffer size =   696.00 MiB
+llama_new_context_with_model:  CUDA_Host compute buffer size =    26.01 MiB
+llama_new_context_with_model: graph nodes  = 1686
+llama_new_context_with_model: graph splits = 2
+time=2026-11-16T13:06:49.150+01:00 level=INFO source=server.go:596 msg="llama runner started in 5.52 seconds"
+llama_model_loader: loaded meta data with 34 key-value pairs and 579 tensors from /home/ma/ma_ma/ma_mpandya/.ollama/models/blobs/sha256-2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 14B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 14B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-1...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 14B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-14B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 48
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 13824
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_K:  289 tensors
+llama_model_loader: - type q6_K:   49 tensors
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 152064
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 1
+llm_load_print_meta: model type       = ?B
+llm_load_print_meta: model ftype      = all F32
+llm_load_print_meta: model params     = 14.77 B
+llm_load_print_meta: model size       = 8.37 GiB (4.87 BPW) 
+llm_load_print_meta: general.name     = Qwen2.5 14B Instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 'ÄĬ'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llama_model_load: vocab only - skipping tensors
+[GIN] 2026/11/16 - 13:06:50 | 200 |  7.369783539s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:50 | 200 |  404.299282ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:51 | 200 |   405.15914ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:51 | 200 |  417.859908ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:51 | 200 |  414.408137ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:52 | 200 |  394.612516ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:52 | 200 |  410.298057ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:53 | 200 |  380.558311ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:53 | 200 |   352.27533ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:53 | 200 |  357.045688ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:54 | 200 |  378.204936ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:54 | 200 |  378.282025ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:55 | 200 |  427.291854ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:55 | 200 |  481.261792ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:56 | 200 |  424.422582ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:56 | 200 |  455.412335ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:56 | 200 |  402.677336ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:57 | 200 |  322.020784ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:57 | 200 |   457.62305ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:58 | 200 |  366.781014ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:58 | 200 |    412.8956ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:58 | 200 |  356.908799ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:59 | 200 |  391.871152ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:59 | 200 |  335.289162ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:06:59 | 200 |  403.336793ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:00 | 200 |  323.530291ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:00 | 200 |  319.393861ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:00 | 200 |  355.793132ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:01 | 200 |  368.235731ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:01 | 200 |  369.188469ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:02 | 200 |  395.411253ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:02 | 200 |   413.26541ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:02 | 200 |  416.149672ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:03 | 200 |  339.631251ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:03 | 200 |  435.824254ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:04 | 200 |  317.382916ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:04 | 200 |   364.21039ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:04 | 200 |  422.277487ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:05 | 200 |  337.982345ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:05 | 200 |  358.581435ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:05 | 200 |  375.913912ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:06 | 200 |  337.405937ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:06 | 200 |  385.109319ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:07 | 200 |  407.457434ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:07 | 200 |  336.458889ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:07 | 200 |  408.175152ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:08 | 200 |  438.378578ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:08 | 200 |  331.321432ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:09 | 200 |  364.541949ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:09 | 200 |  436.069113ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:09 | 200 |  379.432863ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:10 | 200 |   433.43913ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:10 | 200 |  415.507904ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:11 | 200 |    360.6919ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:11 | 200 |  423.783663ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:11 | 200 |  420.706691ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:12 | 200 |  381.829117ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:12 | 200 |  359.148833ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:13 | 200 |  378.770775ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:13 | 200 |  369.975456ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:13 | 200 |   416.83868ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:14 | 200 |  395.542873ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:14 | 200 |  378.425895ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:15 | 200 |  335.093422ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:15 | 200 |  357.874576ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:15 | 200 |  360.810299ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:16 | 200 |  381.726287ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:16 | 200 |  397.122919ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:16 | 200 |  362.199495ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:17 | 200 |  345.289607ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:17 | 200 |  380.040841ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:17 | 200 |  338.885963ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:18 | 200 |  361.190758ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:18 | 200 |  329.212547ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:19 | 200 |  403.039354ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:19 | 200 |  378.626465ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:19 | 200 |  348.977168ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:20 | 200 |  387.238363ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:20 | 200 |  423.637404ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:21 | 200 |  385.980577ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:21 | 200 |  352.592989ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:21 | 200 |  347.084983ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:22 | 200 |  357.708846ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:22 | 200 |  414.032147ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:22 | 200 |  379.148004ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:23 | 200 |  365.074419ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:23 | 200 |  432.397792ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:24 | 200 |  393.381578ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:24 | 200 |  370.510875ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:24 | 200 |  426.713276ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:25 | 200 |  394.389836ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:25 | 200 |  449.729769ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:26 | 200 |   364.48368ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:26 | 200 |  390.980325ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:27 | 200 |  427.395224ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:27 | 200 |  352.691678ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:27 | 200 |   397.17911ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:28 | 200 |  366.569234ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:28 | 200 |  355.189173ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:28 | 200 |  435.935673ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:29 | 200 |  326.159015ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:29 | 200 |  386.495225ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:30 | 200 |  387.933942ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:30 | 200 |   400.78318ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:30 | 200 |   380.57547ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:31 | 200 |  499.959406ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:31 | 200 |  379.224243ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:32 | 200 |  395.622933ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:32 | 200 |  455.712474ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:32 | 200 |  385.741297ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:33 | 200 |  370.333556ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:33 | 200 |  343.266792ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:34 | 200 |  424.452342ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:34 | 200 |  492.568085ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:35 | 200 |  465.287443ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:35 | 200 |  395.940054ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:35 | 200 |  430.491439ms |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 13:07:36 | 200 |  354.136717ms |       127.0.0.1 | POST     "/api/generate"

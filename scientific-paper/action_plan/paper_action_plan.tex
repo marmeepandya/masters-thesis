@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\newcommand{\status}[1]{\textcolor{OliveGreen}{\textbf{[#1]}}}
+\newcommand{\open}[1]{\textcolor{BrickRed}{\textbf{[#1]}}}
+
+\title{From Thesis to Published Paper: Action Plan\\\large Semantic Company Retrieval on an Open Dataset}
+\author{Marmee Pandya}
+\date{Last updated: 17 November 2026. Update this document as steps complete, do not let it go stale.}
+
+\begin{document}
+\maketitle
+
+\section*{How to read this document}
+
+This is a living plan, not a report. Section~\ref{sec:verdict} answers whether PDL is actually usable as the substitute dataset. Section~\ref{sec:contribution} defines what the paper claims, which is the single most important decision in this entire document. Section~\ref{sec:status} records where the work stands today. Section~\ref{sec:plan} is the step-by-step plan with explicit dependencies. Section~\ref{sec:venues} names the target venues with dates. Section~\ref{sec:risks} lists the things most likely to sink the paper and what to do about each. Section~\ref{sec:phd} connects all of this to the PhD and AI-researcher goal.
+
+\section{Is PDL actually a valid ``similar dataset''? Honest verdict}
+\label{sec:verdict}
+
+\textbf{Short answer: yes for the paper this plan proposes, no for a naive one-to-one replication of the thesis.} The evidence, all measured in Phase 1 (notebook 01) rather than assumed:
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Same population, verifiably.} 121{,}300 of a random 300{,}000-company GOI sample (40.4\%) exist in PDL by normalised domain. The two datasets describe substantially the same real-world universe of companies, which is the thing that matters most for ``similar''.
+\item \textbf{Comparable scale.} 23.1 million unique domains in PDL versus roughly 20 million organisations in GOI. Nobody can object that the open dataset is a toy.
+\item \textbf{Schema maps field-for-field} for identity: name, website/domain, country, region, size, industry, founded year. The taxonomies differ (NACE versus free-text industry labels) but every concept the retrieval pipeline needs exists on both sides.
+\item \textbf{The one critical gap is real but solved and validated.} PDL has no free-text description field, and the thesis's entire retrieval approach embeds exactly that field. Phases 2--3 closed this gap by scraping homepages and generating summaries with a local LLM, then validating every one of the 121{,}300 generated summaries against the company's real GOI summary: mean cosine similarity 0.816, median 0.885, 88.7\% above the 0.6 good-match threshold. This full-population validation (not a sample estimate) is itself a publishable result, no reviewer can call the generated field arbitrary.
+\item \textbf{Known weaknesses, to disclose rather than hide:} coverage is geographically uneven (Germany at 29.8\% overlap versus 66\% for Brazil; East Asia and Eastern Europe weak) and skewed against micro companies (29.9\% overlap versus 47--53\% for larger sizes). The paper should report these as properties of the resource, exactly as Phase 1 measured them. The query set already includes two deliberately Germany-specific queries so the weak-coverage case is studied rather than silently excluded.
+\item \textbf{License.} PDL's Free Company Dataset is publicly downloadable and PDL's documentation states it may be used for any purpose. The generated summaries are LLM outputs derived from scraped public homepages; releasing the summaries is defensible, releasing raw scraped page text is not, and the release should contain only the generated fields plus PDL's own fields. \open{Verify the exact license text once before submission, and decide whether scrape-derived intermediate columns stay private.}
+\end{itemize}
+
+The right conclusion from this: PDL is not a drop-in GOI clone, and the paper should not pretend it is. It is a defensible open substitute for the \emph{task}, provided the paper's contribution is framed as Section~\ref{sec:contribution} frames it.
+
+\section{What the paper actually claims}
+\label{sec:contribution}
+
+The thesis contains two separable contributions. Deciding which one leads determines everything downstream.
+
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{The applied result:} semantic retrieval beats a keyword production system on company search (Recall@1{,}000 of 0.885 production-independent, ANN within 0.5--2.5 points of exact search at 25--78$\times$ speedup). This result is strong but it is tied to ISTARI's proprietary data and production system, neither of which can be published or reproduced by anyone.
+\item \textbf{The methodological result:} when no human relevance labels exist, using a production system's own output as ground truth is circular, measurably so (production misses 27.3\% of independently verified relevant companies, and a feature-importance conclusion reverses under the corrected protocol), and an incrementally built, LLM-judged, human-validated silver standard is a workable substitute.
+\end{enumerate}
+
+\textbf{The paper should lead with a resource-plus-methodology contribution built on the second result:}
+
+\begin{quote}
+\emph{An open, reproducible benchmark for semantic company retrieval: 121{,}300 companies from a public dataset with LLM-generated description fields validated at full scale against a proprietary industry index, a query set, pooled BM25-plus-dense candidates, LLM-judged silver relevance labels with human agreement validation, and baseline results, together with the methodology for building such a benchmark from any description-less company dataset.}
+\end{quote}
+
+Why this framing wins: it is the only version of the paper whose every artefact can be released; its natural home (resource/reproducibility tracks) explicitly values datasets and honest methodology over state-of-the-art numbers; the thesis's proprietary results become supporting evidence (the GOI validation numbers justify the generated field) instead of unpublishable headline claims; and the known PDL weaknesses become documented resource properties instead of threats. The thesis's circularity finding gives the paper intellectual weight beyond ``we release a dataset''.
+
+\section{Progress so far}
+\label{sec:status}
+
+Everything below lives in \texttt{scientific-paper/} with full detail in \texttt{research\_log/research\_log.tex}; this table is the quick view.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.6cm}X}
+\toprule
+\textbf{Step} & \textbf{Status} & \textbf{Key output} \\
+\midrule
+01 GOI vs.\ PDL comparison & \status{Done} & 40.4\% overlap, schema map, coverage analysis \\
+02 Summary generation pilot (400) & \status{Done} & Mean sim 0.809, 88.5\% above 0.6 \\
+03 Full generation (121{,}300) & \status{Done} & Mean sim 0.816, 88.7\% above 0.6 \\
+04 Query set (24 of thesis's 101) & \status{Done} & Industry-diverse plus 2 weak-coverage queries \\
+05 Pooling (BM25 + MiniLM) & \status{Done} & 907 pooled candidates across 24 queries \\
+06 LLM judging (qwen2.5:14b) & \open{In progress} & Pilot ran, review caught a systematic judge error (billing/aggregator firms over-labelled as 2), prompt fixed, cache cleared, pilot re-run pending \\
+07 Retrieval evaluation & \open{Blocked on 06} & Precision/recall/nDCG, BM25 vs.\ dense \\
+08 Self-label kappa & \open{Blocked on 06} & Blind 150-sample human check \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two pilot findings worth keeping visible because they preview paper results: all 7 not-relevant pilot labels came from dense retrieval alone (BM25 contributed zero irrelevant candidates), and the Germany query is the only one where partial relevance outnumbers high relevance, consistent with Phase 1's coverage analysis, which suggests the weak-coverage signal is real and measurable downstream.
+
+\section{The plan, step by step}
+\label{sec:plan}
+
+Ordered by dependency; dates assume work continues at the current pace and SIGIR's resource deadline lands in spring 2027 (Section~\ref{sec:venues}).
+
+\subsection*{Stage A: finish the pipeline (now to early December 2026)}
+
+\begin{enumerate}[itemsep=2pt]
+\item \open{Re-run the notebook 06 pilot} under the corrected judge prompt (\texttt{sbatch --partition=gpu\_h100\_short --time=00:20:00 run6.sh}), re-review the same 118 candidates, confirm the billing-cluster fix landed.
+\item \open{Full 907-candidate judging run} (set \texttt{PILOT\_N\_QUERIES = None}, same sbatch).
+\item \open{Run notebook 07}, producing the paper's baseline table (BM25 vs.\ MiniLM, precision/recall/nDCG at 5/10/20).
+\item \open{Notebook 08 blind labelling}: label the 150-candidate export yourself without looking at silver labels, then run the scoring cells for Cohen's kappa. The thesis precedent is 0.603 self-label kappa; anything in that region validates the single-judge design, anything far below it means the judge or rubric needs revisiting before the paper is written.
+\item \open{Judge-model independence check} (small but important): the same model family (qwen2.5:14b) generated the summaries and judges relevance, a circularity a reviewer will spot. Cheapest mitigation: re-judge the 150-candidate kappa sample with one different open model (e.g.\ a Llama or Gemma variant already on the cluster) and report cross-judge agreement alongside the human kappa. One extra short GPU job, large credibility gain.
+\end{enumerate}
+
+\subsection*{Stage B: strengthen to paper grade (December 2026 to January 2027)}
+
+\begin{enumerate}[itemsep=2pt]
+\item \open{Decide with Ralph} (meeting is already requested, grade confirmed): scope, authorship (you, Ralph, ISTARI co-authors or acknowledgement), and whether ISTARI must approve publishing the GOI-validation aggregate numbers (mean similarity, overlap percentages). Nothing in the release contains raw GOI data, but approval in writing avoids a late surprise.
+\item \open{Expand scope if time permits, in this priority order:} (a) add one or two stronger dense models from the thesis roster (GTE-large, or Linq-Embed-Mistral if cluster memory allows) so the baseline table is not two-method-thin; (b) deepen pooling beyond top-20 for a better precision lower bound; (c) grow the query set beyond 24 only if reviewers of a draft say it is too small, each added query costs judging plus labelling time.
+\item \open{Package the release}: generated-summary dataset (PDL fields plus generated summary/keywords only), query set, pooled candidates, silver labels, human labels, all code, on HuggingFace Datasets or Zenodo with a DOI, plus a README-level datasheet (coverage skews, generation method, judge prompt, known failure modes).
+\end{enumerate}
+
+\subsection*{Stage C: write and submit (January to the deadline)}
+
+\begin{enumerate}[itemsep=2pt]
+\item \open{Draft} in the venue's template, roughly: motivation (company retrieval matters, no open benchmark exists, production-label circularity from the thesis as motivation); resource construction (Phases 1--3); benchmark construction (Phases 4's pooling/judging/validation); baseline results and the dense-vs-BM25 precision finding; datasheet and limitations (coverage skew, silver-not-gold labels, single-judge caveat with its two mitigations). The research log already contains most of the methods prose in draft form.
+\item \open{Ralph review loop}, at least two passes with real time between them.
+\item \open{Submit}; if the primary deadline is missed or the paper is rejected, the backup venues in Section~\ref{sec:venues} are ordered and dated.
+\end{enumerate}
+
+\section{Where to submit}
+\label{sec:venues}
+
+Checked against live calls in November 2026. ECIR 2027 would have been the natural first choice (dedicated Resource and Reproducibility tracks) but all its 2027 deadlines passed in October/November 2026.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}X}
+\toprule
+\textbf{Venue} & \textbf{Deadline} & \textbf{Fit and notes} \\
+\midrule
+\textbf{SIGIR 2027, Resource track} (primary) & TBA; full papers 14/21 Jan 2027, resource track historically later (Feb--Mar) & Top IR venue; resource track exactly matches the contribution. Watch \url{https://sigir2027.org} weekly from December. \\
+\textbf{CIKM 2027, Resource track} (backup) & $\sim$21 May 2027 (tentative) & Strong venue, explicit resource-paper track, generous runway. Sydney, Oct 2027. \\
+\textbf{ECIR 2028, Resource track} (second backup) & $\sim$Oct--Nov 2027 & Best structural fit; a CIKM rejection in summer 2027 lands cleanly here. \\
+Workshops (e.g.\ SIGIR/ECIR workshops on IR evaluation or LLM-as-judge) & Rolling & Fallback that still yields a citable, reviewable publication before PhD applications; also a low-stakes way to get community feedback early. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Realistic quality expectation, stated plainly: resource-track acceptance at SIGIR/CIKM is competitive but this paper's profile (genuine gap, full-scale validation, honest methodology, complete release) is the profile those tracks exist for. A main-track SIGIR research paper would require the evaluation to be substantially deeper (more models, more queries, significance testing throughout); that is a possible second paper, not this one.
+
+\section{Risks most likely to sink the paper}
+\label{sec:risks}
+
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{Judge circularity} (same model generated and judges text): mitigated by the human kappa (notebook 08) plus the cross-judge check (Stage A, step 5). Do not skip the second one.
+\item \textbf{``Only 24 queries, only 2 retrievers''}: pre-empt with the Stage B expansion, and frame the benchmark as versioned (v1 now, community-extensible by construction since all code is released).
+\item \textbf{ISTARI objects late}: the release contains zero GOI rows, but the validation statistics derive from GOI. Get written sign-off in the Ralph/ISTARI conversation in December, not in March.
+\item \textbf{Silver labels oversold as ground truth}: the thesis already has the right language (silver, not gold; validated, not exhaustive). Reuse it; reviewers at resource tracks reward this honesty and punish its absence.
+\item \textbf{Time}: the only hard external dates are venue deadlines. Everything in Stage A is days of work, not months; the long pole is writing plus the Ralph loop. Start the draft before the pipeline is fully done, methods sections do not depend on final numbers.
+\end{enumerate}
+
+\section{How this serves the PhD and AI-researcher goal}
+\label{sec:phd}
+
+A resource/benchmark paper at a recognised IR venue does three concrete things for a research career aimed at model pre/post-training. First, it is a peer-reviewed publication with your name first, the hard currency of PhD admissions. Second, its subject matter is unusually well aligned with where the field is hiring: LLM-as-judge evaluation, silver-label construction, and data quality at scale are core problems in post-training (reward modelling, RLHF data curation, eval design), so this paper reads as evidence you can build and validate training/eval data pipelines, not only consume benchmarks. Third, the released artefact keeps working for you: a dataset with a DOI accumulates citations and demonstrates end-to-end ownership (data acquisition, generation, validation, benchmark, release) that a results-only paper does not.
+
+Two smaller career notes. Keep the GitHub repository clean and documented as if it were part of the application, because for research-engineering roles it will be read. And when PhD applications are written, the one-sentence story is strong: \emph{found that industry retrieval evaluation was circular, measured the damage, built the independent standard, then rebuilt the whole thing on open data so anyone can verify it}. That is a research taste argument, not just a results argument.
+
+\section*{Immediate next three actions}
+
+\begin{enumerate}[itemsep=2pt]
+\item Submit the notebook 06 pilot re-run and re-review the 118 labels against the corrected rubric.
+\item In the reply to Ralph (or the meeting), add the authorship/ISTARI-sign-off questions from Stage B.
+\item Set a weekly reminder to check the SIGIR 2027 site for the resource-track call.
+\end{enumerate}
+
+\end{document}

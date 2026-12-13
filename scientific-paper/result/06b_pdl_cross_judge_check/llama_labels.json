@@ -1,0 +1,828 @@
+[
+  {
+    "query_id":1,
+    "domain":"autralis.com",
+    "name":"autralis",
+    "llama_label":2,
+    "llama_reason":"Company specializes in automotive software solutions directly matching the query's intent."
+  },
+  {
+    "query_id":1,
+    "domain":"121sv.com",
+    "name":"121 silicon valley, inc.",
+    "llama_label":1,
+    "llama_reason":"The company specializes in connecting software companies with sales talent, but is not itself a software company."
+  },
+  {
+    "query_id":1,
+    "domain":"loankeeper.ge",
+    "name":"dolphin software ltd",
+    "llama_label":2,
+    "llama_reason":"The company's core business is developing software solutions for microfinance markets."
+  },
+  {
+    "query_id":1,
+    "domain":"sidcomp.cz",
+    "name":"sidcomp",
+    "llama_label":2,
+    "llama_reason":"The company's name and description clearly indicate it is a software development company."
+  },
+  {
+    "query_id":1,
+    "domain":"freightdatasoftware.com",
+    "name":"freightdata software inc.",
+    "llama_label":2,
+    "llama_reason":"FreightDATA Software Inc. directly provides software for the transportation and logistics industry."
+  },
+  {
+    "query_id":1,
+    "domain":"velaapx.com",
+    "name":"vela apx",
+    "llama_label":2,
+    "llama_reason":"Company is described as a software business providing mission-critical solutions to various sectors globally."
+  },
+  {
+    "query_id":1,
+    "domain":"insart.com",
+    "name":"insart",
+    "llama_label":2,
+    "llama_reason":"INSART specializes in developing and modernizing software solutions for B2B companies."
+  },
+  {
+    "query_id":1,
+    "domain":"gremse-it.com",
+    "name":"gremse-it",
+    "llama_label":2,
+    "llama_reason":"The company's core business is directly described as providing imaging analysis software."
+  },
+  {
+    "query_id":1,
+    "domain":"codescientists.com",
+    "name":"code scientists, llc",
+    "llama_label":2,
+    "llama_reason":"Company explicitly describes itself as a software consulting firm that builds commercial software applications."
+  },
+  {
+    "query_id":1,
+    "domain":"ucora.com",
+    "name":"ucora corporation",
+    "llama_label":2,
+    "llama_reason":"Ucora Corporation develops and provides specialized software solutions directly related to the query"
+  },
+  {
+    "query_id":1,
+    "domain":"bi-technologies.com.pl",
+    "name":"business intelligence technologies sp. z o.o.",
+    "llama_label":2,
+    "llama_reason":"The company develops software solutions specifically for financial institutions."
+  },
+  {
+    "query_id":1,
+    "domain":"tecnoaliance.com.br",
+    "name":"tecnoaliance software",
+    "llama_label":2,
+    "llama_reason":"The company specializes in software solutions for the equipment rental industry, exactly matching the search query."
+  },
+  {
+    "query_id":1,
+    "domain":"crozdesk.com",
+    "name":"crozdesk",
+    "llama_label":2,
+    "llama_reason":"Crozdesk is a platform specifically designed for software search and comparison."
+  },
+  {
+    "query_id":1,
+    "domain":"ratotecki.com",
+    "name":"ratotecki inc.",
+    "llama_label":2,
+    "llama_reason":"Company is a computer software firm that provides digital twin simulation platform for industrial companies."
+  },
+  {
+    "query_id":1,
+    "domain":"progmatic.ee",
+    "name":"progmatic",
+    "llama_label":2,
+    "llama_reason":"Company directly specializes in software development"
+  },
+  {
+    "query_id":1,
+    "domain":"makorsolutions.com",
+    "name":"makor solutions",
+    "llama_label":2,
+    "llama_reason":"Makor Solutions is a U.S.-based software firm that develops and specializes in software solutions."
+  },
+  {
+    "query_id":1,
+    "domain":"cgk.com.br",
+    "name":"cgk sistemas de informa\u00e7\u00e3o ltda",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary directly match the query's intent."
+  },
+  {
+    "query_id":1,
+    "domain":"iengineer.net",
+    "name":"iengineer consulting",
+    "llama_label":2,
+    "llama_reason":"Company provides software development and project management services as its core business."
+  },
+  {
+    "query_id":1,
+    "domain":"artworker.com",
+    "name":"artworker.com",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly states it is a software company that provides prepress automation services."
+  },
+  {
+    "query_id":1,
+    "domain":"wlcom.no",
+    "name":"ecit | wlcom",
+    "llama_label":2,
+    "llama_reason":"Company is directly involved in software development and offers industry-specific solutions"
+  },
+  {
+    "query_id":1,
+    "domain":"sunds-software.com",
+    "name":"s&s software gmbh",
+    "llama_label":2,
+    "llama_reason":"Company specializes in Microsoft Office solutions and templates."
+  },
+  {
+    "query_id":1,
+    "domain":"partnersoft.com",
+    "name":"partner software",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary explicitly state they are in the software industry."
+  },
+  {
+    "query_id":1,
+    "domain":"888sp.com",
+    "name":"888 software products s.r.l.",
+    "llama_label":2,
+    "llama_reason":"Directly matches query as a computer software company."
+  },
+  {
+    "query_id":1,
+    "domain":"ssg.ie",
+    "name":"software support group ltd",
+    "llama_label":2,
+    "llama_reason":"Company name and summary directly match the search query's intent"
+  },
+  {
+    "query_id":1,
+    "domain":"corporatecomputersource.com",
+    "name":"corporate computer source",
+    "llama_label":0,
+    "llama_reason":"The company's core business is providing Mac and PC support services in retail, not software development"
+  },
+  {
+    "query_id":1,
+    "domain":"stiorg.com",
+    "name":"software technology inc.",
+    "llama_label":2,
+    "llama_reason":"Company name and description directly match the query's intent"
+  },
+  {
+    "query_id":1,
+    "domain":"wishsoftware.co.uk",
+    "name":"wish software studio ltd",
+    "llama_label":2,
+    "llama_reason":"Wish Software Studio Ltd is a software development firm that matches the query's description directly."
+  },
+  {
+    "query_id":1,
+    "domain":"dydsoftware.com",
+    "name":"d&d software s.a.s.",
+    "llama_label":2,
+    "llama_reason":"The company name and description clearly indicate that it is a computer software company."
+  },
+  {
+    "query_id":1,
+    "domain":"edv-allach.de",
+    "name":"christian schneider hard- u. software",
+    "llama_label":2,
+    "llama_reason":"Company is directly described as a software provider"
+  },
+  {
+    "query_id":1,
+    "domain":"ussoftwaresolutions.us",
+    "name":"us software solutions",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary directly match the search query, indicating it is a software company."
+  },
+  {
+    "query_id":1,
+    "domain":"accuvia.com",
+    "name":"accuvia software group",
+    "llama_label":2,
+    "llama_reason":"Company name and summary directly indicate it is a software company."
+  },
+  {
+    "query_id":1,
+    "domain":"bos.it",
+    "name":"b.o.s. software s.r.l.",
+    "llama_label":1,
+    "llama_reason":"Company specializes in IT services for the automotive industry, which is related to software companies."
+  },
+  {
+    "query_id":1,
+    "domain":"afeedme.com",
+    "name":"afeedme",
+    "llama_label":0,
+    "llama_reason":"Company's core business is unrelated to software development"
+  },
+  {
+    "query_id":1,
+    "domain":"codavision.de",
+    "name":"facbook codavision",
+    "llama_label":0,
+    "llama_reason":"Company name appears to be incorrectly stated as 'facebook codavision', not directly related to software companies"
+  },
+  {
+    "query_id":1,
+    "domain":"avcsoftwareconsulting.com",
+    "name":"avc software consulting",
+    "llama_label":2,
+    "llama_reason":"Company name and summary explicitly state software consulting services"
+  },
+  {
+    "query_id":1,
+    "domain":"actualizesoftware.com",
+    "name":"actualize software, llc",
+    "llama_label":2,
+    "llama_reason":"Company is directly involved in creating computer software solutions."
+  },
+  {
+    "query_id":1,
+    "domain":"c9soft.com",
+    "name":"c9 software & solutions",
+    "llama_label":1,
+    "llama_reason":"C9 Software & Solutions operates in the information technology and services sector"
+  },
+  {
+    "query_id":1,
+    "domain":"lnsel.com",
+    "name":"lee & nee softwares (exports) ltd.",
+    "llama_label":2,
+    "llama_reason":"Company name and summary both explicitly mention 'software development' and being an 'information technology and services provider'"
+  },
+  {
+    "query_id":1,
+    "domain":"zeugma.com.tr",
+    "name":"zeugma software technologies",
+    "llama_label":2,
+    "llama_reason":"Company's name and summary directly mention software development and creation of digital products."
+  },
+  {
+    "query_id":1,
+    "domain":"atacama.de",
+    "name":"atacama | software gmbh",
+    "llama_label":2,
+    "llama_reason":"Company name and industry exactly match the query's description."
+  },
+  {
+    "query_id":2,
+    "domain":"fysiosz.nl",
+    "name":"fysiotherapie santpoort zuid",
+    "llama_label":2,
+    "llama_reason":"Company is explicitly described as a physiotherapy practice and collaborates with other healthcare providers."
+  },
+  {
+    "query_id":2,
+    "domain":"microhealthcare.com",
+    "name":"micro health laboratories",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly states they provide services to healthcare providers."
+  },
+  {
+    "query_id":2,
+    "domain":"billupsgroup.com",
+    "name":"insurance services agency",
+    "llama_label":2,
+    "llama_reason":"Company operates in the hospital and health care industry and provides insurance solutions for healthcare providers."
+  },
+  {
+    "query_id":2,
+    "domain":"arrivehealth.com",
+    "name":"arrive health",
+    "llama_label":2,
+    "llama_reason":"Company is directly described as a healthcare solutions provider."
+  },
+  {
+    "query_id":2,
+    "domain":"solutionsformedicalbilling.com",
+    "name":"solutions for medical billing",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary directly mention providing services to healthcare providers."
+  },
+  {
+    "query_id":2,
+    "domain":"medsquared.com",
+    "name":"medsquared",
+    "llama_label":2,
+    "llama_reason":"The company explicitly states it is a healthcare social media marketing agency for various types of health care providers."
+  },
+  {
+    "query_id":2,
+    "domain":"maerchenunddemenz.de",
+    "name":"m\u00e4rchen und demenz",
+    "llama_label":2,
+    "llama_reason":"Company explicitly states its focus on providing services to healthcare providers and is in the industry of healthcare"
+  },
+  {
+    "query_id":2,
+    "domain":"mediqx.de",
+    "name":"mediqx health management gmbh",
+    "llama_label":1,
+    "llama_reason":"Provides healthcare management services and specializes in diagnostic tools for statutory health insured individuals"
+  },
+  {
+    "query_id":2,
+    "domain":"suremedcompliance.com",
+    "name":"sure med compliance",
+    "llama_label":2,
+    "llama_reason":"The company explicitly describes itself as connecting healthcare providers, which directly matches the search query."
+  },
+  {
+    "query_id":2,
+    "domain":"outcarehealth.org",
+    "name":"outcare health",
+    "llama_label":2,
+    "llama_reason":"Company directly provides healthcare services and resources to LGBTQ+ individuals"
+  },
+  {
+    "query_id":2,
+    "domain":"gamasaude.com.br",
+    "name":"gama",
+    "llama_label":2,
+    "llama_reason":"Company is directly described as providing healthcare administration services to providers."
+  },
+  {
+    "query_id":2,
+    "domain":"hhproviders.org",
+    "name":"highland health providers",
+    "llama_label":2,
+    "llama_reason":"Company directly provides healthcare services to patients."
+  },
+  {
+    "query_id":2,
+    "domain":"medosync.com",
+    "name":"medosync",
+    "llama_label":1,
+    "llama_reason":"MedoSync offers billing solutions for healthcare claims, making them partially relevant to the search query"
+  },
+  {
+    "query_id":2,
+    "domain":"uniteus.com",
+    "name":"unite us",
+    "llama_label":2,
+    "llama_reason":"The company's core business is providing a platform for healthcare coordination and care"
+  },
+  {
+    "query_id":2,
+    "domain":"carepointfinancial.com",
+    "name":"carepoint financial services",
+    "llama_label":2,
+    "llama_reason":"The company directly describes itself as serving healthcare providers in its summary."
+  },
+  {
+    "query_id":2,
+    "domain":"verdahealthcare.com",
+    "name":"verda healthcare",
+    "llama_label":2,
+    "llama_reason":"Verda Healthcare explicitly describes itself as a healthcare provider"
+  },
+  {
+    "query_id":2,
+    "domain":"wclimousine.com",
+    "name":"wc limousine & transportation services",
+    "llama_label":1,
+    "llama_reason":"The company offers discounts for healthcare providers as part of their services"
+  },
+  {
+    "query_id":2,
+    "domain":"quickbillingsolutions.com",
+    "name":"quick billing solutions, llc",
+    "llama_label":2,
+    "llama_reason":"Company specializes in medical billing and revenue cycle management for healthcare providers."
+  },
+  {
+    "query_id":2,
+    "domain":"tecnodont.com.br",
+    "name":"tecnodont - com\u00e9rcio e servi\u00e7os",
+    "llama_label":1,
+    "llama_reason":"The company is in the medical devices industry and likely serves healthcare providers, but it's not explicitly stated as a direct match."
+  },
+  {
+    "query_id":2,
+    "domain":"prh.org",
+    "name":"physicians for reproductive health",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary explicitly state that it is composed of healthcare providers advocating for reproductive health care access."
+  },
+  {
+    "query_id":2,
+    "domain":"healthinsuranceandmedicare.com",
+    "name":"health insurance and medicare, inc",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary explicitly state they provide health insurance plans, including Medicare coverage."
+  },
+  {
+    "query_id":2,
+    "domain":"pnhealthcare.com",
+    "name":"p&n healthcare services",
+    "llama_label":2,
+    "llama_reason":"P&N Healthcare Services explicitly states they are a healthcare provider offering domiciliary and home care services."
+  },
+  {
+    "query_id":2,
+    "domain":"healthservicesofamerica.com",
+    "name":"health services of america, inc.",
+    "llama_label":2,
+    "llama_reason":"Company directly provides healthcare services and consulting expertise."
+  },
+  {
+    "query_id":2,
+    "domain":"metcalfechamber.com",
+    "name":"metcalfe health services inc",
+    "llama_label":0,
+    "llama_reason":"Summary is placeholder text unrelated to any health service"
+  },
+  {
+    "query_id":2,
+    "domain":"phsdc.net",
+    "name":"premier health services, inc",
+    "llama_label":2,
+    "llama_reason":"Premier Health Services is directly described as a healthcare provider in its summary"
+  },
+  {
+    "query_id":2,
+    "domain":"thehealthdoctors.co.uk",
+    "name":"the health doctors",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary explicitly describe it as a healthcare practice offering medical services."
+  },
+  {
+    "query_id":2,
+    "domain":"healthcarerevenuegroup.com",
+    "name":"healthcare revenue group",
+    "llama_label":2,
+    "llama_reason":"Company's core business is providing healthcare services to various specialties, matching the query exactly."
+  },
+  {
+    "query_id":2,
+    "domain":"healthechoices.com",
+    "name":"health e choices",
+    "llama_label":2,
+    "llama_reason":"The company is explicitly described as a health insurance provider"
+  },
+  {
+    "query_id":2,
+    "domain":"healthcareplannersinc.com",
+    "name":"healthcare planners inc.",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly states that it is an insurance provider offering healthcare plans."
+  },
+  {
+    "query_id":2,
+    "domain":"nathealthcare.com",
+    "name":"national health care associates",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly states that it is a healthcare provider specializing in post-acute rehabilitation and long-term care services."
+  },
+  {
+    "query_id":2,
+    "domain":"caringforhealthcare.com",
+    "name":"caring for healthcare, llc",
+    "llama_label":0,
+    "llama_reason":"Company's industry is information technology and services, not healthcare"
+  },
+  {
+    "query_id":2,
+    "domain":"alocs.com",
+    "name":"another level of community services, llc",
+    "llama_label":1,
+    "llama_reason":"Company appears to offer healthcare services but summary suggests limited clarity and placeholder content"
+  },
+  {
+    "query_id":2,
+    "domain":"healthcare.gg",
+    "name":"healthcare group",
+    "llama_label":2,
+    "llama_reason":"Company is a medical practice directly providing healthcare services."
+  },
+  {
+    "query_id":2,
+    "domain":"claimsmedinc.com",
+    "name":"claims med",
+    "llama_label":2,
+    "llama_reason":"Company offers medical billing solutions directly to providers"
+  },
+  {
+    "query_id":2,
+    "domain":"newh-obgyn.com",
+    "name":"new england womens healthcare",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly describes it as a medical practice specializing in obstetrics and gynecology services."
+  },
+  {
+    "query_id":2,
+    "domain":"ihpkc.com",
+    "name":"integrative health providers llc",
+    "llama_label":2,
+    "llama_reason":"The company's name and description explicitly state they provide healthcare services."
+  },
+  {
+    "query_id":2,
+    "domain":"allstatesstaffinggroup.com",
+    "name":"all states staffing group and healthcare services",
+    "llama_label":2,
+    "llama_reason":"Company specializes in placing healthcare professionals within hospital and health care settings."
+  },
+  {
+    "query_id":2,
+    "domain":"hces.com",
+    "name":"health care expert solutions",
+    "llama_label":2,
+    "llama_reason":"Company specializes in healthcare IT services and is directly described as providing medical billing, customer support, help desk operations, and software development for healthcare clients."
+  },
+  {
+    "query_id":2,
+    "domain":"standardhealthcareplus.com",
+    "name":"standard healthcare plus",
+    "llama_label":2,
+    "llama_reason":"Company explicitly describes itself as a healthcare provider offering various medical services."
+  },
+  {
+    "query_id":4,
+    "domain":"enability.de",
+    "name":"enability",
+    "llama_label":1,
+    "llama_reason":"The company offers consulting services related to renewable energy, but it does not appear to be primarily involved in the production or development of renewable energy itself."
+  },
+  {
+    "query_id":4,
+    "domain":"landvolk-wind.de",
+    "name":"landvolk betriebs gmbh",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly mentions renewable energy and wind energy projects as its core focus."
+  },
+  {
+    "query_id":4,
+    "domain":"neue-energie-taunus.de",
+    "name":"neue energie taunus eg",
+    "llama_label":2,
+    "llama_reason":"Company directly mentions renewable energy projects as part of its core business."
+  },
+  {
+    "query_id":4,
+    "domain":"nebc.de",
+    "name":"neue energien bremerhaven-cuxland eg",
+    "llama_label":2,
+    "llama_reason":"Directly engages in renewable energy projects as an energy cooperative."
+  },
+  {
+    "query_id":4,
+    "domain":"rauschning-sanitaertechnik.de",
+    "name":"rauschning sanit\u00e4rtechnik gmbh",
+    "llama_label":2,
+    "llama_reason":"Company specializes in renewable energy solutions as part of its core business."
+  },
+  {
+    "query_id":4,
+    "domain":"w-i-n-d-energien.de",
+    "name":"w-i-n-d energien gmbh",
+    "llama_label":2,
+    "llama_reason":"The company's name and summary directly mention renewable energy and specify their focus on wind and solar power."
+  },
+  {
+    "query_id":4,
+    "domain":"buhl-gmbh.de",
+    "name":"buhl gmbh",
+    "llama_label":1,
+    "llama_reason":"Company specializes in renewable energy utilization as part of their heating and plumbing services"
+  },
+  {
+    "query_id":4,
+    "domain":"on-site-service.de",
+    "name":"on-site-service gmbh",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly states it specializes in renewable energy solutions and wind power maintenance."
+  },
+  {
+    "query_id":4,
+    "domain":"heilmann-mainz.de",
+    "name":"georg heilmann heizungsbau sanit\u00e4r- installation",
+    "llama_label":1,
+    "llama_reason":"The company specializes in renewable energy solutions, but its core business is installation and maintenance services"
+  },
+  {
+    "query_id":4,
+    "domain":"dstiftung.de",
+    "name":"deutsche stiftung zur nutzung erneuerbarer energien",
+    "llama_label":2,
+    "llama_reason":"The company's name and description explicitly indicate its focus on renewable energy in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"friesen-elektra.de",
+    "name":"friesen elektra",
+    "llama_label":2,
+    "llama_reason":"Company specializes in renewable energy solutions, including wind power, solar energy, and hydrogen technology."
+  },
+  {
+    "query_id":4,
+    "domain":"doliwa-gmbh.de",
+    "name":"doliwa gmbh",
+    "llama_label":1,
+    "llama_reason":"Doliwa GmbH offers renewable energy solutions, but its primary focus is on plumbing and electrical installations."
+  },
+  {
+    "query_id":4,
+    "domain":"solarpromotion.com",
+    "name":"solar promotion gmbh",
+    "llama_label":2,
+    "llama_reason":"Company's core business is organizing renewable energy-related exhibitions and conferences."
+  },
+  {
+    "query_id":4,
+    "domain":"wme-eg.de",
+    "name":"wirmachenenergie eg",
+    "llama_label":2,
+    "llama_reason":"The company's summary directly mentions 'renewable energy' and is described as an 'energy cooperative', which exactly matches the search query."
+  },
+  {
+    "query_id":4,
+    "domain":"hi-ern.de",
+    "name":"helmholtz-institut erlangen-n\u00fcrnberg f\u00fcr erneuerbare energien",
+    "llama_label":2,
+    "llama_reason":"Company is a research institution focused directly on renewable energy technologies."
+  },
+  {
+    "query_id":4,
+    "domain":"unterholzner-service.de",
+    "name":"unterholzner photovoltaik service gmbh & co. kg",
+    "llama_label":2,
+    "llama_reason":"Company specializes in renewable energy services and is based in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"parabel-energiesysteme.de",
+    "name":"parabel energiesysteme gmbh",
+    "llama_label":2,
+    "llama_reason":"The company's name and description directly match the search query, indicating it is a renewable energy company in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"ne-solartechnik.de",
+    "name":"ne-solartechnik: ihr fachhandwerksbetrieb",
+    "llama_label":2,
+    "llama_reason":"Company's core business is specifically solar energy solutions, aligning directly with the search query."
+  },
+  {
+    "query_id":4,
+    "domain":"alfre-bioteeg.de",
+    "name":"alfre gmbh",
+    "llama_label":2,
+    "llama_reason":"Company provides consulting and sales services for various renewable energy systems"
+  },
+  {
+    "query_id":4,
+    "domain":"multitalent.ag",
+    "name":"vivat multitalent",
+    "llama_label":1,
+    "llama_reason":"Company offers investment management and support for renewable energy investments"
+  },
+  {
+    "query_id":4,
+    "domain":"gemeindewerke-hermaringen.de",
+    "name":"gemeindewerke hermaringen",
+    "llama_label":2,
+    "llama_reason":"The company's summary explicitly mentions being an energy provider and supplying renewable energy sources."
+  },
+  {
+    "query_id":4,
+    "domain":"swm.de",
+    "name":"stadtwerke m\u00fcnchen gmbh",
+    "llama_label":2,
+    "llama_reason":"Company's primary business is focused on renewable energy solutions as part of its utility services"
+  },
+  {
+    "query_id":4,
+    "domain":"swd-ag.de",
+    "name":"stadtwerke d\u00fcsseldorf",
+    "llama_label":2,
+    "llama_reason":"Stadtwerke D\u00fcsseldorf is directly involved in renewable energy distribution as an utility provider in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"ecolutions.de",
+    "name":"ecolutions",
+    "llama_label":2,
+    "llama_reason":"Ecolutions directly develops and finances renewable energy projects worldwide from Germany"
+  },
+  {
+    "query_id":4,
+    "domain":"energy-advice-bavaria.de",
+    "name":"eab - energy-advice-bavaria",
+    "llama_label":0,
+    "llama_reason":"Company is in the construction industry and provides energy advice services, but does not focus on renewable energy production or development"
+  },
+  {
+    "query_id":4,
+    "domain":"ev-michelfeld.de",
+    "name":"energieversorgung michelfeld gmbh",
+    "llama_label":2,
+    "llama_reason":"Company is explicitly stated to be a renewable energy provider in Germany"
+  },
+  {
+    "query_id":4,
+    "domain":"evd-solar.de",
+    "name":"evd solar gmbh",
+    "llama_label":2,
+    "llama_reason":"EVD Solar GmbH specializes in renewable energy solutions and has a strong focus on photovoltaics and heat pumps."
+  },
+  {
+    "query_id":4,
+    "domain":"solarwatt.nl",
+    "name":"solarwatt benelux",
+    "llama_label":1,
+    "llama_reason":"Company is in the renewables & environment industry and offers solar energy solutions, but it's not located in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"dutchsolarenergy.nl",
+    "name":"dutch solar energy",
+    "llama_label":1,
+    "llama_reason":"Company offers renewable energy solutions, but is based in the Netherlands, not Germany"
+  },
+  {
+    "query_id":4,
+    "domain":"energieundklimaschutzbw.de",
+    "name":"stiftung energie & klimaschutz baden-w\u00fcrttemberg",
+    "llama_label":1,
+    "llama_reason":"Company is involved in renewable energy discussions and dialogue, although its primary industry is building materials."
+  },
+  {
+    "query_id":4,
+    "domain":"stb-uwereich.de",
+    "name":"reich & partner steuerberatung gmbh",
+    "llama_label":0,
+    "llama_reason":"Company is a law practice offering tax advisory services unrelated to renewable energy."
+  },
+  {
+    "query_id":4,
+    "domain":"dank-e.de",
+    "name":"danke projekt gmbh",
+    "llama_label":2,
+    "llama_reason":"DANKe Genossenschaft is directly involved in providing renewable energy solutions."
+  },
+  {
+    "query_id":4,
+    "domain":"bigsolar.de",
+    "name":"big solar gmbh",
+    "llama_label":2,
+    "llama_reason":"Company specializes in solar installations and renewable energy services, directly matching the query's intent"
+  },
+  {
+    "query_id":4,
+    "domain":"elektro-pernsteiner.at",
+    "name":"photovoltaik & elektrotechnik pernsteiner gmbh",
+    "llama_label":1,
+    "llama_reason":"The company provides services related to photovoltaic systems and electrical installations in Austria, which is partially relevant to renewable energy companies in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"ruralelec.org",
+    "name":"alliance for rural electrification",
+    "llama_label":0,
+    "llama_reason":"The company's focus is on rural electrification in Belgium, not renewable energy companies specifically in Germany."
+  },
+  {
+    "query_id":4,
+    "domain":"sander-hansen.de",
+    "name":"sander hansen steuerberatung berlin gmbh",
+    "llama_label":1,
+    "llama_reason":"Company offers tax advisory and consulting services to renewable energy sector, but industry is not its primary focus."
+  },
+  {
+    "query_id":4,
+    "domain":"rte.com.pl",
+    "name":"renewable technology experts",
+    "llama_label":0,
+    "llama_reason":"Company is an IT firm in Poland, unrelated to renewable energy"
+  },
+  {
+    "query_id":4,
+    "domain":"transmark-renewables.com",
+    "name":"transmark renewables",
+    "llama_label":1,
+    "llama_reason":"Company specializes in geothermal energy projects globally, but is not located in Germany"
+  },
+  {
+    "query_id":4,
+    "domain":"solar4winners.ch",
+    "name":"solarbaugenossenschaft solar4winners",
+    "llama_label":0,
+    "llama_reason":"Company is in Switzerland, not Germany, and does not match the query's industry description"
+  }
+]

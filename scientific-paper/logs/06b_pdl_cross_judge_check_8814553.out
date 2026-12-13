@@ -1,0 +1,90 @@
+NAME    ID    SIZE    PROCESSOR    UNTIL 
+time=2026-11-16T14:55:43.194+01:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-c7d79b33-6ae6-39b5-81db-0e82284f56ad library=cuda variant=v12 compute=9.0 driver=13.4 name="NVIDIA H100" total="93.1 GiB" available="92.6 GiB"
+[Load] 118 candidates across 3 queries, same scope as notebook 06's pilot
+[Resume] 0 cached entries loaded
+  row 25/118, 25 judged so far
+  row 50/118, 50 judged so far
+  row 75/118, 75 judged so far
+  row 100/118, 100 judged so far
+  row 118/118, 118 judged so far
+[Done] llama3.1:8b judging complete.
+[Save] 118/118 candidates got a usable llama3.1:8b label
+llama_label
+0    10
+1    19
+2    89
+Name: count, dtype: int64
+[Merge] 118 candidates with both a qwen2.5:14b and a llama3.1:8b label
+3-class cross-judge Cohen's kappa (qwen2.5:14b vs. llama3.1:8b): 0.334
+Binary cross-judge Cohen's kappa (relevant >=2 vs. not): 0.345
+
+Confusion matrix (rows=qwen, cols=llama):
+[[ 7  2  0]
+ [ 3 16 41]
+ [ 0  1 48]]
+
+[Disagreement] 47/118 candidates where the two judges disagree
+                                                         name  qwen_label  llama_label
+                                                     autralis           1            2
+                                         dolphin software ltd           1            2
+                                    freightdata software inc.           1            2
+                                                     vela apx           1            2
+                                                    gremse-it           1            2
+                                            ucora corporation           1            2
+                business intelligence technologies sp. z o.o.           1            2
+                                        tecnoaliance software           1            2
+                                                     crozdesk           1            2
+                                              makor solutions           1            2
+                                            s&s software gmbh           1            2
+                                   software support group ltd           1            2
+                        christian schneider hard- u. software           1            2
+                                        us software solutions           1            2
+                                      avc software consulting           1            2
+                           lee & nee softwares (exports) ltd.           1            2
+                                    insurance services agency           1            2
+                                solutions for medical billing           1            2
+                                                   medsquared           1            2
+                                           märchen und demenz           1            2
+                                mediqx health management gmbh           2            1
+                                               outcare health           1            2
+                                                         gama           1            2
+                                                     unite us           1            2
+                                 carepoint financial services           1            2
+                                             verda healthcare           1            2
+                       wc limousine & transportation services           0            1
+                                 quick billing solutions, llc           1            2
+                           physicians for reproductive health           1            2
+                           health insurance and medicare, inc           1            2
+                             health services of america, inc.           1            2
+                                     healthcare revenue group           1            2
+                                             health e choices           1            2
+                                     healthcare planners inc.           1            2
+                                   caring for healthcare, llc           1            0
+                                                   claims med           1            2
+                                 health care expert solutions           1            2
+                               rauschning sanitärtechnik gmbh           1            2
+          deutsche stiftung zur nutzung erneuerbarer energien           1            2
+                                         solar promotion gmbh           1            2
+helmholtz-institut erlangen-nürnberg für erneuerbare energien           1            2
+                                                   alfre gmbh           1            2
+                                    gemeindewerke hermaringen           1            2
+                                        stadtwerke düsseldorf           1            2
+                                  eab - energy-advice-bavaria           1            0
+                                           dutch solar energy           0            1
+                           alliance for rural electrification           1            0
+Job complete!
+
+============================= JOB FEEDBACK =============================
+
+NodeName=uc3n106
+Job ID: 8814553
+Cluster: uc3
+User/Group: ma_mpandya/ma_ma
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 24
+CPU Utilized: 00:00:42
+CPU Efficiency: 2.54% of 00:27:36 core-walltime
+Job Wall-clock time: 00:01:09
+Memory Utilized: 1.08 GB
+Memory Efficiency: 0.57% of 188.77 GB (188.77 GB/node)

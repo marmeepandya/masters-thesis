@@ -1,0 +1,98 @@
+[
+  {
+    "query_id": 1,
+    "query": "software companies"
+  },
+  {
+    "query_id": 2,
+    "query": "healthcare providers"
+  },
+  {
+    "query_id": 4,
+    "query": "renewable energy companies in Germany"
+  },
+  {
+    "query_id": 6,
+    "query": "B2B SaaS platforms"
+  },
+  {
+    "query_id": 7,
+    "query": "machine learning companies"
+  },
+  {
+    "query_id": 9,
+    "query": "enterprise software vendors"
+  },
+  {
+    "query_id": 11,
+    "query": "tech companies in Munich"
+  },
+  {
+    "query_id": 14,
+    "query": "pharmaceutical companies"
+  },
+  {
+    "query_id": 16,
+    "query": "data analytics companies"
+  },
+  {
+    "query_id": 17,
+    "query": "cybersecurity firms"
+  },
+  {
+    "query_id": 18,
+    "query": "financial services companies"
+  },
+  {
+    "query_id": 20,
+    "query": "construction companies"
+  },
+  {
+    "query_id": 26,
+    "query": "electric vehicle manufacturers"
+  },
+  {
+    "query_id": 27,
+    "query": "biotech companies"
+  },
+  {
+    "query_id": 34,
+    "query": "venture capital firms"
+  },
+  {
+    "query_id": 37,
+    "query": "insurance companies"
+  },
+  {
+    "query_id": 41,
+    "query": "medical device manufacturers"
+  },
+  {
+    "query_id": 45,
+    "query": "robotics companies"
+  },
+  {
+    "query_id": 55,
+    "query": "aerospace companies"
+  },
+  {
+    "query_id": 66,
+    "query": "customer relationship management (CRM) software"
+  },
+  {
+    "query_id": 78,
+    "query": "e-learning platforms"
+  },
+  {
+    "query_id": 87,
+    "query": "accounting software providers"
+  },
+  {
+    "query_id": 94,
+    "query": "residential real estate brokers"
+  },
+  {
+    "query_id": 98,
+    "query": "sustainable agriculture companies"
+  }
+]

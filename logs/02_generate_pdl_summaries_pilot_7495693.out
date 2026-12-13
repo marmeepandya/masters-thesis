@@ -1,0 +1,81 @@
+NAME    ID    SIZE    PROCESSOR    UNTIL 
+time=2026-10-07T02:13:52.428+02:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-02306004-1a40-8c40-e6bc-f96908180bc4 library=cuda variant=v12 compute=8.0 driver=13.4 name="NVIDIA A100 80GB PCIe" total="79.3 GiB" available="78.8 GiB"
+[Setup] GOI sample path : ../dataset/goi_random_sample_300k_clean.parquet (exists: True)
+[Setup] PDL path        : ../dataset/pdl_companies/free_company_dataset.json (exists: True)
+[Setup] Ollama          : http://127.0.0.1:11435, model qwen2.5:14b
+[GOI] Sample rows: 300,000, unique domains: 300,000
+[Stream] 10,000,000 rows processed, 33,725 matches so far, 44s elapsed
+[Stream] 20,000,000 rows processed, 67,519 matches so far, 89s elapsed
+[Stream] 30,000,000 rows processed, 101,487 matches so far, 133s elapsed
+[Stream] Done. 121,300 overlap companies with full PDL records, 159s elapsed
+[Pilot] 400 companies sampled, seed=42
+[Scrape] 50/400 done, 46 succeeded, 6s elapsed
+[Scrape] 100/400 done, 89 succeeded, 13s elapsed
+[Scrape] 150/400 done, 137 succeeded, 20s elapsed
+[Scrape] 200/400 done, 181 succeeded, 27s elapsed
+[Scrape] 250/400 done, 227 succeeded, 36s elapsed
+[Scrape] 300/400 done, 272 succeeded, 44s elapsed
+[Scrape] 350/400 done, 318 succeeded, 53s elapsed
+[Scrape] 400/400 done, 362 succeeded, 80s elapsed
+[Scrape] Done. 362/400 succeeded (90.5%)
+[LLM] 50/400 done, 50 succeeded, 76s elapsed
+[LLM] 100/400 done, 100 succeeded, 154s elapsed
+[LLM] 150/400 done, 150 succeeded, 231s elapsed
+[LLM] 200/400 done, 200 succeeded, 309s elapsed
+[LLM] 250/400 done, 250 succeeded, 387s elapsed
+[LLM] 300/400 done, 300 succeeded, 466s elapsed
+[LLM] 350/400 done, 350 succeeded, 547s elapsed
+[LLM] 400/400 done, 400 succeeded, 624s elapsed
+[LLM] Done. 400/400 succeeded, 624s total
+[Score] Scored 400 of 400 pilot companies
+[Score] Mean similarity   : 0.815
+[Score] Median similarity : 0.876
+[Score] Below 0.3 (likely poor match): 12 (3.0%)
+[Score] Above 0.6 (likely good match) : 358 (89.5%)
+--- salvadordesign.co.uk (similarity: 0.881) ---
+[Real GOI]      SALVADOR DESIGN is a creative studio specializing in illustration, music production, branding, and marketing services. They have a diverse portfolio showcasing work with numerous musicians, artists, and brands, including Taylor Swift, Kanye West, and Abbey Road Studios. The company offers a comprehe
+[Generated PDL] Salvador Design is a graphic design studio based in London that offers services such as branding, creative marketing, and full online design solutions. Founded by designer Salvador Lavado, the company has been active since 2004.
+
+--- pneus-online.fr (similarity: 0.873) ---
+[Real GOI]      Pneus Online is an e-commerce platform specializing in the sale of tires for cars, motorcycles, and quads, as well as rims and related accessories. They offer a wide selection of brands at discount prices, supported by a large network of partner fitting centers across Europe for convenient installat
+[Generated PDL] Pneus Online France is a small internet-based business operating out of Switzerland. Given the lack of specific information on their website regarding its content or purpose, it's unclear if they provide specialized services related to tires or any other product.
+
+--- juwelierdekker.nl (similarity: 0.893) ---
+[Real GOI]      Juwelier Dekker is a renowned jeweler specializing in watches, jewelry, and diamonds, with a particular focus on being the largest wedding ring specialist in Northern Netherlands. They operate multiple branches, including ateliers for custom design and repair services, and offer a wide selection of 
+[Generated PDL] Juwelier Dekker is a jewelry retailer based in Zuidwolde and Staphorst, Netherlands. The business specializes in watches, jewelry, wedding rings, and offers repair services.
+
+--- elbesok.se (similarity: 0.816) ---
+[Real GOI]      Elbesök AB is an authorized electrical installation company based in Stockholm, Sweden, offering a wide range of electrical services. These include installations, troubleshooting, electrical panel upgrades, lighting, solar panels, batteries, and EV charging stations. They emphasize fast, safe, and a
+[Generated PDL] Elbesök i Sverige AB is a construction company based in Stockholm that specializes in electrical installations, troubleshooting, and maintenance services. They offer a range of services including installation, repair, lighting solutions, EV charging stations, and more with competitive pricing.
+
+--- permadur.com (similarity: 0.946) ---
+[Real GOI]      Permadur Industries is a family-built company, established in 1972, specializing in the design and manufacturing of lifting systems. They provide magnet, vacuum, and load positioning solutions trusted across North America and Mexico for industrial applications. Their offerings include electrically c
+[Generated PDL] Permadur Industries Inc is a machinery company based in the United States that specializes in designing and manufacturing lifting and handling systems for materials such as steel and other non-ferrous metals. Since 1972, they have provided permanent American-made solutions including lifting magnets,
+
+[Save] Written to result/02_generate_pdl_summaries_pilot/
+{
+  "pilot_n": 400,
+  "scrape_success_rate_pct": 90.5,
+  "llm_success_rate_pct": 100.0,
+  "mean_similarity_to_real_goi_summary": 0.815,
+  "median_similarity_to_real_goi_summary": 0.876,
+  "pct_below_0.3_similarity": 3.0,
+  "pct_above_0.6_similarity": 89.5,
+  "ollama_model": "qwen2.5:14b"
+}
+Job complete!
+
+============================= JOB FEEDBACK =============================
+
+NodeName=uc2n910
+Job ID: 7495693
+Cluster: uc3
+User/Group: ma_mpandya/ma_ma
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:03:31
+CPU Efficiency: 1.24% of 04:43:12 core-walltime
+Job Wall-clock time: 00:17:42
+Memory Utilized: 2.49 GB
+Memory Efficiency: 2.00% of 124.51 GB (124.51 GB/node)
